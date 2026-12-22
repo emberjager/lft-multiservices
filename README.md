@@ -50,7 +50,33 @@ Indiquez aussi le lien du profil AlloVoisins dans `"lien"`.
 - [ ] `site.json` → `avis.lien` : lien vers le profil AlloVoisins.
 - [ ] Photo du gérant : déposer `src/assets/img/gerant.jpg`, puis dans `src/pages/apropos.njk` remplacer `logo.jpg` par `gerant.jpg`.
 - [ ] Assurance décennale, une fois signée : `legal.assurance_decennale`, par exemple `"Compagnie X, contrat n° …, valable en France"`.
-- [ ] Formulaire : au tout premier envoi, FormSubmit envoie un email d'activation à lftmultiservices@gmail.com. Il faut cliquer sur le lien, sinon les demandes n'arrivent pas.
+- [ ] Formulaires : installer le script Google (voir ci-dessous).
+
+## Formulaires : installer le script Google (une seule fois, environ 10 minutes)
+
+Les demandes de devis et de rappel arrivent par email dans le Gmail de Fab, photos en pièces jointes. Elles passent par un petit script Google installé sur **son** compte : c'est gratuit, et il peut envoyer environ 100 emails par jour.
+
+En attendant que le script soit installé, le site utilise FormSubmit : c'est plus lent, et au tout premier envoi il faut confirmer un email d'activation.
+
+1. Connectez-vous à Google avec **lftmultiservices@gmail.com**, puis ouvrez **script.google.com** et cliquez sur **Nouveau projet**.
+2. Effacez le contenu affiché, puis collez tout le fichier `outils/google-formulaire/Code.gs`.
+3. Renommez le projet en haut à gauche (par exemple « Formulaires site LFT »), puis enregistrez (icône disquette).
+4. Dans la liste en haut, choisissez la fonction **test**, puis cliquez sur **Exécuter**.
+5. Google demande une autorisation :
+   - Cliquez sur **Examiner les autorisations**, puis choisissez le compte.
+   - Un écran indique « Google n'a pas validé cette application ». C'est normal, puisque c'est votre propre script. Cliquez sur **Paramètres avancés**, puis sur **Accéder à Formulaires site LFT (non sécurisé)**.
+   - Cliquez sur **Autoriser**.
+   - Un email « Test du formulaire » arrive dans le Gmail.
+6. Cliquez sur **Déployer → Nouveau déploiement**, puis sur la roue dentée, et choisissez **Application Web** :
+   - Exécuter en tant que : **Moi**
+   - Qui peut accéder : **Tout le monde**
+
+   Cliquez sur **Déployer**, puis copiez l'**URL de l'application Web**. Elle se termine par `/exec`.
+7. Collez cette adresse dans `src/_data/site.json`, à la ligne `"formulaire_google": "…"`. Le site bascule tout seul sur le script.
+
+Pour vérifier que le script est en service, ouvrez son adresse dans un navigateur : la page doit afficher « OK ».
+
+Pour modifier le script plus tard, faites **Déployer → Gérer les déploiements → ✏️ → Version : Nouvelle version**. L'adresse ne change pas.
 
 ## Mettre en ligne sur GitHub (une seule fois)
 

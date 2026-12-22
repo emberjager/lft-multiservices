@@ -15,7 +15,7 @@ layout: base.njk
     <h2>Pourquoi</h2>
     <p>Pour répondre à votre demande, vous rappeler et établir un devis. Rien d'autre : pas de publicité, pas de revente.</p>
     <h2>Comment</h2>
-    <p>Les formulaires sont transmis par email au gérant via le service FormSubmit. Les demandes sont conservées le temps nécessaire au suivi de votre projet, et au plus 3 ans après notre dernier échange si aucun travail n'a été réalisé.</p>
+    <p>Les formulaires sont transmis par email au gérant, {% if site.formulaire_google %}par sa messagerie Google (Gmail) ; les photos jointes restent dans cette messagerie.{% else %}via le service FormSubmit.{% endif %} Les demandes sont conservées le temps nécessaire au suivi de votre projet, et au plus 3 ans après notre dernier échange si aucun travail n'a été réalisé.</p>
     <h2>Cookies et statistiques</h2>
     <p>Ce site ne dépose aucun cookie publicitaire et n'utilise aucun outil de mesure d'audience. La carte de la page « Zone d'intervention » est fournie par OpenStreetMap.</p>
     <h2>Vos droits</h2>
@@ -26,7 +26,7 @@ layout: base.njk
     <h2>Why</h2>
     <p>To answer your request, call you back and prepare a quote. Nothing else: no advertising, no resale.</p>
     <h2>How</h2>
-    <p>Forms are sent by email to the owner through the FormSubmit service. Requests are kept as long as needed to follow up your project, and at most 3 years after our last contact if no work was done.</p>
+    <p>Forms are sent by email to the owner, {% if site.formulaire_google %}through the owner's Google mailbox (Gmail); attached photos stay in that mailbox.{% else %}through the FormSubmit service.{% endif %} Requests are kept as long as needed to follow up your project, and at most 3 years after our last contact if no work was done.</p>
     <h2>Cookies and analytics</h2>
     <p>This site sets no advertising cookies and uses no analytics. The map on the "Service area" page is provided by OpenStreetMap.</p>
     <h2>Your rights</h2>

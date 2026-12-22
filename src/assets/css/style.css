@@ -214,6 +214,8 @@ html:not(.js) .carnav,html:not(.js) .chips{display:none}
 .fsteps i{display:block;height:5px;border-radius:3px;background:var(--ligne);margin-bottom:6px}
 .fsteps li.on{color:var(--encre)}.fsteps li.on i{background:var(--bleu)}
 .err{color:#b3261e;font-weight:600;margin:10px 0 0}
+.send-err .cta{margin-top:10px}.send-err .btn{font-size:15px}
+.btn[aria-busy=true]{opacity:.75;cursor:progress}
 .hp{position:absolute!important;left:-9999px!important}
 html.js .fsteps{display:flex}
 html.js #devis .step{display:none}

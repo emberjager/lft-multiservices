@@ -60,10 +60,53 @@
   });
 
   /* Adresse de la page « merci » pour les formulaires */
-  $$("form[action*='formsubmit']").forEach((f) => {
+  $$("form[action*='formsubmit'],form[action*='script.google']").forEach((f) => {
     const link = $("#merci", f) || $(".merci", f), next = $("[name=_next]", f);
     if (link && next) next.value = new URL(link.getAttribute("href"), location.href).href;
   });
+
+  /* Envoi par le script Google de Fab (adresse script.google.com) : sans quitter la page,
+     avec un message clair si l'envoi échoue. Le formulaire reste rempli. */
+  const TEL = (($(".fab a[href^='tel:']") || {}).href) || "", WA = (($(".fab a[href*='wa.me']") || {}).href) || "";
+  const enBase64 = (f) => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = ko; r.readAsDataURL(f); });
+  const parGoogle = (f) => /script\.google\.com/.test(f.action);
+  const envoyer = async (f, btn, avant, apres) => {
+    const err = $(".send-err", f), lib = btn.textContent;
+    err.hidden = true;
+    btn.disabled = true; btn.setAttribute("aria-busy", "true");
+    const ph = $("input[type=file]", f), nb = ph ? ph.files.length : 0;
+    btn.textContent = nb ? (fr ? `Envoi de la demande et de ${nb} photo(s)…` : `Sending request and ${nb} photo(s)…`) : (fr ? "Envoi en cours…" : "Sending…");
+    const champs = [];
+    $$("input,select,textarea", f).forEach((el) => {
+      if (!el.name || el.type === "file" || el.name === "Travaux_choix" || ((el.type === "checkbox" || el.type === "radio") && !el.checked)) return;
+      champs.push([el.name, el.value]);
+    });
+    if (avant) avant(champs);
+    const stop = new AbortController(), minuteur = setTimeout(() => stop.abort(), 90000);
+    try {
+      const fichiers = [];
+      for (const p of ph ? [...ph.files] : []) fichiers.push({ name: p.name, type: p.type, data: await enBase64(p) });
+      const r = await fetch(f.action, { method: "POST", body: JSON.stringify({ champs, fichiers }), headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: stop.signal });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.message || "refus");
+      const suite = $("[name=_next]", f);
+      location.href = (suite && suite.value) || "/";
+    } catch (x) {
+      btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = lib;
+      if (apres) apres();
+      err.replaceChildren();
+      err.append(fr ? "L'envoi n'a pas abouti (connexion lente ou coupée). Vos réponses sont conservées : réessayez, ou contactez-nous directement." : "Sending failed (slow or lost connection). Your answers are kept: try again, or contact us directly.");
+      const d = document.createElement("div"); d.className = "cta";
+      [[TEL, fr ? "Appeler" : "Call", "btn"], [WA, "WhatsApp", "btn o"]].forEach(([h, t, c]) => { if (!h) return; const a = document.createElement("a"); a.href = h; a.textContent = t; a.className = c; d.append(a); });
+      err.append(d); err.hidden = false; err.scrollIntoView({ behavior: "smooth", block: "center" });
+    } finally { clearTimeout(minuteur); }
+  };
+  $$("form[data-simple]").forEach((f) => f.addEventListener("submit", (e) => {
+    if (!parGoogle(f)) return;
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    envoyer(f, $("[type=submit]", f));
+  }));
 
   /* Formulaire de devis en 3 étapes */
   const form = $("#devis");
@@ -140,6 +183,7 @@
       return;
     }
     $("[name=Travaux]", form).value = boxes.filter((b) => b.checked).map((b) => b.value).join(", ");
+    if (parGoogle(form)) { e.preventDefault(); envoyer(form, send); return; }
     boxes.forEach((b) => (b.disabled = true));
     if (file && !file.files.length) file.disabled = true;
     send.disabled = true;

@@ -38,6 +38,7 @@
   },
 
   "formulaire": "https://formsubmit.co/lftmultiservices@gmail.com",
+  "formulaire_google": "",
 
   "langs": ["fr", "en"],
   "routes": {

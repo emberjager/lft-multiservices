@@ -9,7 +9,7 @@ layout: base.njk
 {% include "ph.njk" %}
 
 <section class="blk">
-<form class="fm" id="devis" action="{{ site.formulaire }}" method="POST" enctype="multipart/form-data" novalidate>
+<form class="fm" id="devis" action="{{ site.formulaire_google or site.formulaire }}" method="POST"{% if not site.formulaire_google %} enctype="multipart/form-data"{% endif %} novalidate>
   <input type="hidden" name="_subject" value="{{ 'Nouvelle demande de devis (site)' if fr else 'Nouvelle demande de devis — client anglophone (site EN)' }}">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
@@ -83,7 +83,7 @@ layout: base.njk
     <p class="soft small">{{ "Vos informations servent uniquement à répondre à votre demande." if fr else "Your information is only used to answer your request." }} <a href="{{ site.routes.confidentialite[lang] }}">{{ t.pages.confidentialite[lang][0] }}</a></p>
   </fieldset>
 
-  <p class="err" id="send-err" hidden></p>
+  <p class="err send-err" id="send-err" hidden></p>
   <div class="nav">
     <button type="button" class="btn o" data-st="-1">{{ "Retour" if fr else "Back" }}</button>
     <button type="button" class="btn" data-st="1">{{ "Continuer" if fr else "Continue" }}</button>

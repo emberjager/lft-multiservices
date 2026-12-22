@@ -23,7 +23,7 @@ layout: base.njk
     <div>
       <h2>{{ "Être rappelé" if fr else "Request a call-back" }}</h2>
       <p class="soft">{{ "Laissez votre numéro, nous vous rappelons." if fr else "Leave your number and we'll call you back." }}</p>
-      <form class="fm fm-s" action="{{ site.formulaire }}" method="POST" data-simple>
+      <form class="fm fm-s" action="{{ site.formulaire_google or site.formulaire }}" method="POST" data-simple>
         <input type="hidden" name="_subject" value="Demande de rappel (site{{ '' if fr else ' EN' }})">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -35,6 +35,7 @@ layout: base.njk
         <label for="r-mom">{{ "Quand vous rappeler ?" if fr else "When should we call?" }}</label>
         <select id="r-mom" name="Moment">{% for o in (["Peu importe", "Le matin", "L'après-midi", "En fin de journée", "Samedi matin"] if fr else ["Any time", "Morning", "Afternoon", "End of the day", "Saturday morning"]) %}<option>{{ o }}</option>{% endfor %}</select>
         <label for="r-obj">{{ "À propos de" if fr else "About" }}</label><input id="r-obj" name="Objet" placeholder="{{ 'ex. terrasse, salle de bain…' if fr else 'e.g. terrace, bathroom…' }}">
+        <p class="err send-err" hidden></p>
         <div class="nav"><button class="btn" type="submit">{{ "Être rappelé" if fr else "Call me back" }}</button></div>
       </form>
     </div>
