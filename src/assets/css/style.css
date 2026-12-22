@@ -79,6 +79,8 @@ html:not(.js) .burg{display:none}
 .ba .ln{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
 .ba .ln::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font:700 18px Barlow,sans-serif;box-shadow:0 2px 10px #0006}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.js .ba{cursor:ew-resize}.js .ba input{pointer-events:none}
+.car .ba{touch-action:auto;cursor:auto}.car .ba .ln{pointer-events:auto;touch-action:none;cursor:ew-resize}.car .ba .ln::before{content:"";position:absolute;top:0;bottom:0;left:-24px;right:-24px}
 .ba input:focus-visible+*,.ba:has(input:focus-visible){outline:3px solid var(--bleu);outline-offset:2px}
 .ba .tg{position:absolute;bottom:12px;background:#000b;color:#fff;font-weight:600;font-size:14px;padding:3px 10px;border-radius:3px;pointer-events:none}
 .ba .tg.l{left:12px}.ba .tg.r{right:12px}
@@ -89,7 +91,7 @@ html:not(.js) .burg{display:none}
 .hero .ba .tg{bottom:auto;top:14px}
 .hero .ba .ln::after{top:26%}
 .hero .txt{position:absolute;left:0;right:0;bottom:0;max-width:none;padding-top:120px;padding-bottom:clamp(40px,7vw,80px);background:linear-gradient(0deg,#000d 15%,#0000);pointer-events:none}
-.hero .txt>*{pointer-events:auto}
+.hero .txt .cta{pointer-events:auto}
 .hero h1{font-size:clamp(42px,7.4vw,84px);line-height:.96;text-transform:uppercase}
 .hero p{font-size:clamp(18px,1.8vw,21px);max-width:46ch;margin:16px 0 22px}
 .hero .kick{color:var(--bleu-c)}
@@ -287,7 +289,15 @@ html:not(.js) #devis [data-st]{display:none}
   .ac .sm>span{display:none}
   .ac .bd{padding-left:0}
   .fab{display:flex}
-  .hero{height:clamp(560px,88svh,720px)}
+  /* accueil mobile : la photo avant/après en haut, le texte dessous, plus rien ne se chevauche */
+  .hero{height:auto;display:flex;flex-direction:column}
+  .hero .ba{position:relative;inset:auto;aspect-ratio:1/1;max-height:62svh;width:100%}
+  .hero .ba .ln::after{top:50%}
+  .hero .txt{position:static;background:none;padding-top:24px;padding-bottom:30px;pointer-events:auto}
+  .hero h1{font-size:clamp(34px,10vw,44px)}
+  .hero p{font-size:17px;margin:12px 0 20px}
+  .hero .cta .btn.o{display:none}/* le bouton Appeler est déjà en bas de l'écran */
+  .hero .cta{display:flex;flex-direction:column;gap:10px}.hero .cta .btn{width:100%;text-align:center;margin:0}
   .fm .nav .btn{flex:1}
 }
 @media (max-width:420px){.cards,.vals{grid-template-columns:minmax(0,1fr)}}

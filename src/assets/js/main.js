@@ -18,6 +18,33 @@
     const r = e.target;
     if (r.matches(".ba input[type=range]")) r.closest(".ba").style.setProperty("--x", r.value + "%");
   });
+  /* Glisser au doigt ou à la souris, n'importe où sur la photo (le curseur reste utilisable au clavier). */
+  $$(".ba").forEach((ba) => {
+    const r = $("input", ba);
+    let on = false, x0 = 0, y0 = 0, drag = false;
+    const go = (cx) => {
+      const b = ba.getBoundingClientRect();
+      const v = Math.max(0, Math.min(100, ((cx - b.left) / b.width) * 100));
+      ba.style.setProperty("--x", v + "%"); r.value = Math.round(v);
+    };
+    const car = ba.closest(".car");   /* dans le carrousel, on glisse depuis la ligne, sinon on fait défiler les cartes */
+    ba.addEventListener("pointerdown", (e) => {
+      if (e.button > 0 || (car && !e.target.closest(".ln"))) return;
+      on = true; drag = e.pointerType === "mouse" || !!car; x0 = e.clientX; y0 = e.clientY;
+      if (drag) { if (!car) go(e.clientX); e.preventDefault(); try { ba.setPointerCapture(e.pointerId); } catch (_) {} }
+    });
+    ba.addEventListener("pointermove", (e) => {
+      if (!on) return;
+      if (!drag) {
+        const dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
+        if (dy > dx && dy > 6) { on = false; return; }   /* geste vertical : on laisse défiler la page */
+        if (dx > 6) { drag = true; try { ba.setPointerCapture(e.pointerId); } catch (_) {} }
+      }
+      if (drag) go(e.clientX);
+    });
+    const stop = (e) => { if (on && !drag && e.type === "pointerup") go(e.clientX); on = drag = false; };
+    ["pointerup", "pointercancel"].forEach((t) => ba.addEventListener(t, stop));
+  });
 
   /* Filtres des réalisations + carrousel */
   $$("[data-filter]").forEach((box) => {
