@@ -1,0 +1,35 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: mentions
+permalink: "{{ site.routes.mentions[lang] }}"
+layout: base.njk
+---
+{% set fr = lang == "fr" %}
+{% set L = site.legal %}
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in prose">
+    <h2>{{ "Éditeur du site" if fr else "Publisher" }}</h2>
+    <p>{{ site.nom }}<br>
+    {{ L.gerant }}, {{ L.statut | tr(lang) }}<br>
+    {{ L.adresse }}, {{ site.code_postal }} {{ site.ville }}<br>
+    SIRET {{ L.siret }}<br>
+    {{ L.chambre | tr(lang) }}<br>
+    {{ L.tva | tr(lang) }}<br>
+    {{ t.ui.telephone[lang] }} : {{ site.telephone }} · Email : <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    <p>{{ "Directeur de la publication :" if fr else "Publication director:" }} {{ L.gerant }}</p>
+
+    <h2>{{ "Hébergement" if fr else "Hosting" }}</h2>
+    <p>GitHub, Inc. (GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, {{ "États-Unis" if fr else "USA" }}<br><a href="https://github.com" rel="noopener">github.com</a></p>
+
+    <h2>{{ "Médiation de la consommation" if fr else "Consumer mediation" }}</h2>
+    <p>{{ "Conformément à l'article L612-1 du Code de la consommation, en cas de litige non résolu, vous pouvez recourir gratuitement au médiateur suivant :" if fr else "Under article L612-1 of the French Consumer Code, if a dispute cannot be resolved, you may contact the following mediator free of charge:" }} {{ L.mediateur }}</p>
+
+    <h2>{{ "Propriété intellectuelle" if fr else "Intellectual property" }}</h2>
+    <p>{{ "Les textes, photos et le logo de ce site appartiennent à " if fr else "The text, photos and logo on this site belong to " }}{{ site.nom }}. {{ "Toute reproduction sans accord est interdite." if fr else "They may not be reproduced without permission." }}</p>
+
+    <h2>{{ "Données personnelles" if fr else "Personal data" }}</h2>
+    <p><a href="{{ site.routes.confidentialite[lang] }}">{{ t.pages.confidentialite[lang][0] }}</a></p>
+  </div>
+</section>

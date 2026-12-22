@@ -1,0 +1,8 @@
+<div class="score">{{ site.avis.note }}<small> / 5</small></div>
+<div class="stars" aria-hidden="true">★★★★{% if site.avis.note_num >= 5 %}★{% elif site.avis.note_num >= 4.5 %}½{% endif %}</div>
+<p class="soft" style="margin:6px 0 0">{{ "Note moyenne sur" if lang == "fr" else "Average rating on" }} {% if site.avis.lien %}<a href="{{ site.avis.lien }}" rel="noopener">{{ site.avis.source }}</a>{% else %}{{ site.avis.source }}{% endif %}</p>
+{% if site.avis.temoignages.length %}
+<div class="temoins">
+  {% for a in site.avis.temoignages %}<blockquote><p>« {{ a.texte | tr(lang) }} »</p><footer>{{ a.nom }}{% if a.commune %}, {{ a.commune }}{% endif %}</footer></blockquote>{% endfor %}
+</div>
+{% endif %}

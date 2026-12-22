@@ -1,0 +1,34 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: services
+permalink: "{{ site.routes.services[lang] }}"
+layout: base.njk
+---
+{% set intro = "Comme le dit le gérant, notre force, c'est la diversité : un seul artisan pour l'intérieur, l'extérieur, le gros œuvre et le dépannage. Touchez un univers pour voir le détail." if lang == "fr" else "Our strength is variety: one builder for interior, exterior, structural work and repairs. Tap an area to see the details." %}
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in ac">
+    {% for u in services.univers %}
+    <details id="{{ u.id }}"{% if loop.first %} open{% endif %}>
+      <summary>
+        <img src="/assets/img/{{ u.photo }}.jpg" alt="" loading="lazy" decoding="async">
+        <span class="sm"><strong class="h">{{ u.nom | tr(lang) }}</strong><span>{{ u.intro | tr(lang) }}</span></span>
+      </summary>
+      <div class="bd">
+        <ul class="svl">
+          {% for s in u.services %}<li><b>{{ s | tr(lang) }}</b><span>{{ s.d | tr(lang) }}</span></li>{% endfor %}
+        </ul>
+        <p><a class="btn" href="{{ site.routes.devis[lang] }}">{{ t.ui.demander_devis[lang] }}</a></p>
+      </div>
+    </details>
+    {% endfor %}
+
+    <div class="note-box">
+      <b>{{ "Ce que nous ne faisons pas" if lang == "fr" else "What we don't do" }}</b>
+      <p>{{ services.non_realises[lang] | join(", ") }}. {{ "Pour ces travaux, adressez-vous à un spécialiste : vous gagnerez du temps." if lang == "fr" else "For this kind of work, please contact a specialist: it will save you time." }}</p>
+    </div>
+  </div>
+</section>
+
+{% include "cta-devis.njk" %}

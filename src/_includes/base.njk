@@ -1,0 +1,106 @@
+{%- set P = t.pages[pageKey][lang] -%}
+{%- set R = site.routes -%}
+{%- set autre = "en" if lang == "fr" else "fr" -%}
+{%- set wa = "https://wa.me/" + site.whatsapp + "?text=" + (t.ui.wa_message[lang] | urlencode) -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if pageKey == "accueil" %}{{ P[0] }}{% else %}{{ P[0] }} · {{ site.nom }}{% endif %}</title>
+<meta name="description" content="{{ P[1] }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+{% if R[pageKey] %}
+<link rel="canonical" href="{{ env.url }}{{ R[pageKey][lang] }}">
+<link rel="alternate" hreflang="fr" href="{{ env.url }}{{ R[pageKey].fr }}">
+<link rel="alternate" hreflang="en" href="{{ env.url }}{{ R[pageKey].en }}">
+<link rel="alternate" hreflang="x-default" href="{{ env.url }}{{ R[pageKey].fr }}">
+{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.nom }}">
+<meta property="og:title" content="{{ P[0] }}">
+<meta property="og:description" content="{{ P[1] }}">
+<meta property="og:image" content="{{ env.url }}/assets/img/og.jpg">
+<meta property="og:locale" content="{{ 'fr_FR' if lang == 'fr' else 'en_GB' }}">
+<meta name="theme-color" content="#2b2f33">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": {{ site.nom | json | safe }},
+  "url": "{{ env.url }}/",
+  "logo": "{{ env.url }}/assets/img/icon-512.png",
+  "image": "{{ env.url }}/assets/img/og.jpg",
+  "telephone": "{{ site.telephone_lien }}",
+  "email": "{{ site.email }}",
+  "address": { "@type": "PostalAddress", "addressLocality": {{ site.ville | json | safe }}, "postalCode": "{{ site.code_postal }}", "addressRegion": "Var", "addressCountry": "FR" },
+  "areaServed": [{% for c in site.communes %}{ "@type": "City", "name": {{ c | json | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],
+  "openingHours": [{% for h in site.horaires %}"{{ h.schema }}"{% if not loop.last %}, {% endif %}{% endfor %}],
+  "priceRange": "Devis gratuit"
+}
+</script>
+</head>
+<body class="p-{{ pageKey }}">
+<a class="skip" href="#contenu">{{ t.ui.aller_contenu[lang] }}</a>
+
+<header class="hd">
+  <a class="brand" href="{{ R.accueil[lang] }}">
+    <img src="/assets/img/logo.jpg" alt="" width="64" height="41">
+    <span class="nm">{{ site.nom }}<small>{{ site.slogan | tr(lang) }}</small></span>
+  </a>
+  <nav class="main" aria-label="{{ t.ui.menu[lang] }}">
+    {% for k in ["services", "realisations", "apropos", "contact"] %}<a href="{{ R[k][lang] }}"{% if pageKey == k %} aria-current="page"{% endif %}>{{ t.nav[k][lang] }}</a>{% endfor %}
+  </nav>
+  <span class="sp"></span>
+  <a class="lang" href="{% if R[pageKey] %}{{ R[pageKey][autre] }}{% else %}{{ R.accueil[autre] }}{% endif %}" hreflang="{{ autre }}" lang="{{ autre }}" aria-label="{{ t.ui.autre_langue[lang] }}">{{ t.ui.autre_langue_code[lang] }}</a>
+  <a class="tel" href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a>
+  <a class="btn hd-devis" href="{{ R.devis[lang] }}">{{ t.nav.devis[lang] }}</a>
+  <button class="burg" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ t.ui.menu[lang] }}"><i></i><i></i><i></i></button>
+  <nav class="menu" id="menu" aria-label="{{ t.ui.menu[lang] }}">
+    {% for k in ["accueil", "services", "realisations", "devis", "apropos", "avis", "zone", "conseils", "faq", "contact"] %}<a href="{{ R[k][lang] }}"{% if pageKey == k %} aria-current="page"{% endif %}>{{ t.nav[k][lang] }}</a>{% endfor %}
+    <a href="{{ R[pageKey][autre] if R[pageKey] else R.accueil[autre] }}" hreflang="{{ autre }}" lang="{{ autre }}" class="m-lang">{{ t.ui.autre_langue[lang] }}</a>
+  </nav>
+</header>
+
+<main id="contenu">
+{{ content | safe }}
+</main>
+
+<footer class="ft">
+  <div class="in ft-g">
+    <div>
+      <b>{{ site.nom }}</b>
+      {{ site.legal.statut | tr(lang) }}<br>
+      SIRET {{ site.legal.siret }}<br>
+      {{ site.legal.chambre | tr(lang) }}<br>
+      {{ site.ville }} ({{ site.code_postal }})
+    </div>
+    <div>
+      <b>{{ t.nav.contact[lang] }}</b>
+      <a href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a><br>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+      {% for h in site.horaires %}{{ h.jours | tr(lang) }} : {{ h.heures }}<br>{% endfor %}
+    </div>
+    <div>
+      <b>{{ t.ui.menu[lang] }}</b>
+      <a href="{{ R.services[lang] }}">{{ t.nav.services[lang] }}</a> · <a href="{{ R.realisations[lang] }}">{{ t.nav.realisations[lang] }}</a> · <a href="{{ R.devis[lang] }}">{{ t.nav.devis[lang] }}</a><br>
+      <a href="{{ R.zone[lang] }}">{{ t.nav.zone[lang] }}</a> · <a href="{{ R.faq[lang] }}">{{ t.nav.faq[lang] }}</a><br>
+      <a href="{{ R.mentions[lang] }}">{{ t.pages.mentions[lang][0] }}</a> · <a href="{{ R.confidentialite[lang] }}">{{ t.pages.confidentialite[lang][0] }}</a>
+    </div>
+  </div>
+</footer>
+
+<div class="fab" role="group" aria-label="{{ t.nav.contact[lang] }}">
+  <a class="c" href="tel:{{ site.telephone_lien }}">{{ t.ui.appeler[lang] }}</a>
+  <a class="w" href="{{ wa }}" rel="noopener">WhatsApp</a>
+  <a class="u" href="tel:{{ site.telephone_lien }}" aria-label="{{ t.ui.urgence[lang] }} : {{ t.ui.appeler[lang] | lower }} {{ site.telephone }}">{{ t.ui.urgence[lang] }}</a>
+</div>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

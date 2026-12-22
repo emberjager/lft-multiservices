@@ -1,0 +1,24 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: avis
+permalink: "{{ site.routes.avis[lang] }}"
+layout: base.njk
+---
+{% set fr = lang == "fr" %}
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in az">
+    <div>{% include "score.njk" %}</div>
+    <div>
+      <h2>{{ "Vous avez fait appel à nous ?" if fr else "Have we worked for you?" }}</h2>
+      <p>{{ "Votre avis aide d'autres habitants du Var à choisir leur artisan. Deux minutes suffisent." if fr else "Your review helps other people in the Var choose their builder. It only takes two minutes." }}</p>
+      <div class="cta">
+        {% if site.avis.lien %}<a class="btn" href="{{ site.avis.lien }}" rel="noopener">{{ "Laisser un avis sur" if fr else "Leave a review on" }} {{ site.avis.source }}</a>{% endif %}
+        <a class="btn o" href="mailto:{{ site.email }}?subject={{ (('Mon avis sur ' if fr else 'My review of ') + site.nom) | urlencode }}">{{ "Nous écrire votre avis" if fr else "Email us your review" }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "cta-devis.njk" %}

@@ -1,0 +1,23 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: faq
+permalink: "{{ site.routes.faq[lang] }}"
+layout: base.njk
+---
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in faq">
+    {% for f in faq %}
+    <details><summary>{{ f.q | tr(lang) }}</summary><p>{{ f.r | tr(lang) }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+{% for f in faq %}{ "@type": "Question", "name": {{ f.q | tr(lang) | json | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.r | tr(lang) | json | safe }} } }{% if not loop.last %},{% endif %}
+{% endfor %}] }
+</script>
+
+{% include "cta-devis.njk" %}

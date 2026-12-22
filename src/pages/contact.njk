@@ -1,0 +1,48 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: contact
+permalink: "{{ site.routes.contact[lang] }}"
+layout: base.njk
+---
+{% from "macros.njk" import horaires %}
+{% set fr = lang == "fr" %}
+{% set intro = "Le plus rapide : le téléphone ou WhatsApp. Pour un devis, le formulaire nous donne tout ce qu'il faut." if fr else "Fastest: phone or WhatsApp. For a quote, the form gives us everything we need." %}
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in cards">
+    <a class="card" href="tel:{{ site.telephone_lien }}"><b>{{ t.ui.telephone[lang] }}</b><span class="big">{{ site.telephone }}</span><span class="soft">{{ "Urgences : appelez directement" if fr else "Emergencies: call directly" }}</span></a>
+    <a class="card" href="https://wa.me/{{ site.whatsapp }}?text={{ t.ui.wa_message[lang] | urlencode }}" rel="noopener"><b>WhatsApp</b><span class="big">{{ site.telephone }}</span><span class="soft">{{ "Pratique pour envoyer des photos" if fr else "Handy for sending photos" }}</span></a>
+    <a class="card" href="mailto:{{ site.email }}"><b>Email</b><span class="big sm">{{ site.email }}</span><span class="soft">{{ "Réponse" if fr else "Reply" }} {{ site.delai_reponse | tr(lang) }}</span></a>
+    <a class="card" href="{{ site.routes.devis[lang] }}"><b>{{ "Devis" if fr else "Quote" }}</b><span class="big">{{ "Formulaire en 3 étapes" if fr else "3-step form" }}</span><span class="soft">{{ "Avec vos photos" if fr else "With your photos" }}</span></a>
+  </div>
+</section>
+
+<section class="blk bg-g">
+  <div class="in az">
+    <div>
+      <h2>{{ "Être rappelé" if fr else "Request a call-back" }}</h2>
+      <p class="soft">{{ "Laissez votre numéro, nous vous rappelons." if fr else "Leave your number and we'll call you back." }}</p>
+      <form class="fm fm-s" action="{{ site.formulaire }}" method="POST" data-simple>
+        <input type="hidden" name="_subject" value="Demande de rappel (site{{ '' if fr else ' EN' }})">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <a href="{{ site.routes.merci[lang] }}" class="merci" hidden></a>
+        <label for="r-nom">{{ "Nom *" if fr else "Name *" }}</label><input id="r-nom" name="Nom" required autocomplete="name">
+        <label for="r-tel">{{ "Téléphone *" if fr else "Phone *" }}</label><input id="r-tel" name="Téléphone" type="tel" required autocomplete="tel" inputmode="tel">
+        <label for="r-mom">{{ "Quand vous rappeler ?" if fr else "When should we call?" }}</label>
+        <select id="r-mom" name="Moment">{% for o in (["Peu importe", "Le matin", "L'après-midi", "En fin de journée", "Samedi matin"] if fr else ["Any time", "Morning", "Afternoon", "End of the day", "Saturday morning"]) %}<option>{{ o }}</option>{% endfor %}</select>
+        <label for="r-obj">{{ "À propos de" if fr else "About" }}</label><input id="r-obj" name="Objet" placeholder="{{ 'ex. terrasse, salle de bain…' if fr else 'e.g. terrace, bathroom…' }}">
+        <div class="nav"><button class="btn" type="submit">{{ "Être rappelé" if fr else "Call me back" }}</button></div>
+      </form>
+    </div>
+    <div>
+      <h2>{{ t.ui.horaires[lang] }}</h2>
+      {{ horaires(site, lang) }}
+      <p class="soft">{{ site.nom }} · {{ site.ville }} ({{ site.code_postal }})<br>{{ "Nous intervenons chez vous, dans un rayon d'environ" if fr else "We come to you, within about" }} {{ site.rayon_km }} km.</p>
+      <p><a href="{{ site.routes.zone[lang] }}">{{ t.nav.zone[lang] }} →</a></p>
+    </div>
+  </div>
+</section>

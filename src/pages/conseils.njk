@@ -1,0 +1,23 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: conseils
+permalink: "{{ site.routes.conseils[lang] }}"
+layout: base.njk
+---
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in posts">
+    {% for c in conseils %}
+    <article id="{{ c.id }}">
+      <img src="/assets/img/{{ c.photo }}.jpg" alt="" loading="lazy" decoding="async">
+      <div>
+        <h2>{{ c.titre | tr(lang) }}</h2>
+        {% for p in c.texte[lang] %}<p>{{ p }}</p>{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% include "cta-devis.njk" %}

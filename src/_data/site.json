@@ -1,0 +1,58 @@
+{
+  "nom": "LFT Multi-Services",
+  "slogan": { "fr": "Artisan multi-services · Centre Var", "en": "Multi-trade builder · Central Var" },
+
+  "telephone": "07 69 53 92 15",
+  "telephone_lien": "+33769539215",
+  "whatsapp": "33769539215",
+  "email": "lftmultiservices@gmail.com",
+
+  "ville": "Montfort-sur-Argens",
+  "code_postal": "83570",
+  "rayon_km": 40,
+  "communes": ["Carcès", "Montfort-sur-Argens", "Cotignac", "Correns"],
+
+  "horaires": [
+    { "jours": { "fr": "Lundi au vendredi", "en": "Monday to Friday" }, "heures": "8 h – 18 h", "schema": "Mo-Fr 08:00-18:00" },
+    { "jours": { "fr": "Samedi", "en": "Saturday" }, "heures": "9 h – 12 h", "schema": "Sa 09:00-12:00" }
+  ],
+  "delai_reponse": { "fr": "sous 48 h", "en": "within 48 hours" },
+
+  "avis": {
+    "note": "4,5",
+    "note_num": 4.5,
+    "source": "AlloVoisins",
+    "lien": "",
+    "temoignages": []
+  },
+
+  "legal": {
+    "siret": "752 646 067 00021",
+    "statut": { "fr": "Micro-entreprise (entreprise individuelle)", "en": "Sole trader (micro-entreprise)" },
+    "tva": { "fr": "TVA non applicable, art. 293 B du CGI", "en": "VAT not applicable, art. 293 B of the French tax code" },
+    "chambre": { "fr": "Inscrit à la Chambre de métiers et de l'artisanat", "en": "Registered with the Chamber of Trades and Crafts" },
+    "gerant": "[Prénom NOM du gérant — à compléter]",
+    "adresse": "[Adresse postale — à compléter]",
+    "mediateur": "[Nom et site du médiateur de la consommation — à compléter]",
+    "assurance_decennale": ""
+  },
+
+  "formulaire": "https://formsubmit.co/lftmultiservices@gmail.com",
+
+  "langs": ["fr", "en"],
+  "routes": {
+    "accueil":         { "fr": "/",                  "en": "/en/" },
+    "services":        { "fr": "/services/",         "en": "/en/services/" },
+    "realisations":    { "fr": "/realisations/",     "en": "/en/projects/" },
+    "devis":           { "fr": "/devis/",            "en": "/en/quote/" },
+    "contact":         { "fr": "/contact/",          "en": "/en/contact/" },
+    "apropos":         { "fr": "/a-propos/",         "en": "/en/about/" },
+    "avis":            { "fr": "/avis/",             "en": "/en/reviews/" },
+    "zone":            { "fr": "/zone-intervention/", "en": "/en/service-area/" },
+    "faq":             { "fr": "/questions/",        "en": "/en/faq/" },
+    "conseils":        { "fr": "/conseils/",         "en": "/en/advice/" },
+    "mentions":        { "fr": "/mentions-legales/", "en": "/en/legal-notice/" },
+    "confidentialite": { "fr": "/confidentialite/",  "en": "/en/privacy/" },
+    "merci":           { "fr": "/merci/",            "en": "/en/thank-you/" }
+  }
+}

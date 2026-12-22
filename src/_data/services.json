@@ -1,0 +1,86 @@
+{
+  "univers": [
+    {
+      "id": "interieur",
+      "nom": { "fr": "Intérieur", "en": "Interior" },
+      "photo": "p62",
+      "intro": {
+        "fr": "Sols, murs, cloisons, cuisine : on rénove pièce par pièce ou toute la maison.",
+        "en": "Floors, walls, partitions, kitchens: one room at a time or the whole house."
+      },
+      "services": [
+        { "fr": "Carrelage et faïence", "en": "Floor and wall tiling",
+          "d": { "fr": "Sols et murs, intérieur et extérieur. Pose possible sur l'ancien carrelage quand le support le permet.", "en": "Floors and walls, inside and out. Can be laid over existing tiles when the base allows it." } },
+        { "fr": "Plâtrerie, placo, cloisons", "en": "Plasterboard and partitions",
+          "d": { "fr": "Cloisons, doublages, faux plafonds, plaques hydrofuges pour les pièces d'eau.", "en": "Partitions, wall linings, false ceilings, moisture-resistant boards for wet rooms." } },
+        { "fr": "Isolation", "en": "Insulation",
+          "d": { "fr": "Isolation des murs et sous toiture, pour le confort été comme hiver.", "en": "Wall and roof insulation, for comfort in summer and winter." } },
+        { "fr": "Peinture", "en": "Painting",
+          "d": { "fr": "Murs et plafonds, préparation des supports comprise.", "en": "Walls and ceilings, surface preparation included." } },
+        { "fr": "Rénovation de cuisine", "en": "Kitchen renovation",
+          "d": { "fr": "Sol, murs, crédence et finitions autour de votre nouvelle cuisine.", "en": "Floor, walls, splashback and finishing around your new kitchen." } },
+        { "fr": "Pose de portes et menuiseries", "en": "Doors and joinery fitting",
+          "d": { "fr": "Portes intérieures, blocs-portes, habillages.", "en": "Interior doors, door frames, trims." } },
+        { "fr": "Montage de meubles", "en": "Furniture assembly",
+          "d": { "fr": "Cuisines en kit, dressings, meubles de rangement.", "en": "Flat-pack kitchens, wardrobes, storage units." } }
+      ]
+    },
+    {
+      "id": "exterieur",
+      "nom": { "fr": "Extérieur", "en": "Exterior" },
+      "photo": "p3",
+      "intro": {
+        "fr": "Terrasses, plages de piscine, murets en pierre et évacuations.",
+        "en": "Terraces, pool surrounds, stone walls and drainage."
+      },
+      "services": [
+        { "fr": "Terrasses et dallage", "en": "Terraces and paving",
+          "d": { "fr": "Terrasses, escaliers extérieurs, plages de piscine, terre cuite ou carrelage.", "en": "Terraces, outdoor steps, pool surrounds, terracotta or tiles." } },
+        { "fr": "Murs en pierre", "en": "Stone walls",
+          "d": { "fr": "Murets, restanques et murs en pierre.", "en": "Low walls, terraced walls and stone walls." } },
+        { "fr": "Aménagement extérieur", "en": "Outdoor landscaping",
+          "d": { "fr": "Allées, bordures, abords de maison.", "en": "Paths, edging, areas around the house." } },
+        { "fr": "Terrassement, assainissement", "en": "Groundwork and drainage",
+          "d": { "fr": "Tranchées, réseaux d'évacuation, préparation des sols.", "en": "Trenches, drainage pipes, ground preparation." } }
+      ]
+    },
+    {
+      "id": "gros-oeuvre",
+      "nom": { "fr": "Gros œuvre", "en": "Structural work" },
+      "photo": "p94",
+      "intro": {
+        "fr": "Extensions en parpaing, ouvertures, démolition et toiture.",
+        "en": "Block-built extensions, openings, demolition and roofing."
+      },
+      "services": [
+        { "fr": "Maçonnerie, extension", "en": "Masonry and extensions",
+          "d": { "fr": "Extensions, annexes, murs en parpaing, chaînages.", "en": "Extensions, outbuildings, concrete block walls." } },
+        { "fr": "Démolition", "en": "Demolition",
+          "d": { "fr": "Cloisons, murs, sols : on démolit proprement et on évacue.", "en": "Partitions, walls, floors: clean demolition and removal." } },
+        { "fr": "Toiture", "en": "Roofing",
+          "d": { "fr": "Travaux de toiture, sur devis après visite.", "en": "Roofing work, quoted after a site visit." } }
+      ]
+    },
+    {
+      "id": "depannage",
+      "nom": { "fr": "Dépannage et services", "en": "Repairs and services" },
+      "photo": "p66",
+      "intro": {
+        "fr": "Une urgence, un petit chantier, un déménagement : un seul numéro.",
+        "en": "An emergency, a small job, a move: one phone number."
+      },
+      "services": [
+        { "fr": "Petits travaux, dépannage", "en": "Small jobs and repairs",
+          "d": { "fr": "Les petites réparations que personne ne veut faire : on vient.", "en": "The small repairs nobody else wants to do: we come." } },
+        { "fr": "Interventions urgentes", "en": "Emergency call-outs",
+          "d": { "fr": "Appelez directement : on fait le point avec vous au téléphone.", "en": "Call us directly: we'll assess the situation with you over the phone." } },
+        { "fr": "Déménagement, débarras", "en": "Moving and clearance",
+          "d": { "fr": "Aide au déménagement, vidage de caves, garages et maisons.", "en": "Help with moving, clearing cellars, garages and houses." } }
+      ]
+    }
+  ],
+  "non_realises": {
+    "fr": ["Plomberie", "Électricité", "Enrochement"],
+    "en": ["Plumbing", "Electrical work", "Rock walls (enrochement)"]
+  }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "preparer-devis",
+    "date": "2026-12-22",
+    "titre": { "fr": "Bien préparer sa demande de devis", "en": "How to prepare your quote request" },
+    "photo": "p20",
+    "texte": {
+      "fr": [
+        "Plus votre demande est précise, plus le devis est juste et rapide. Trois choses suffisent pour bien commencer.",
+        "Les photos : prenez la pièce ou la zone en entier, puis un ou deux détails (l'état du sol, une fissure, un raccord). La lumière du jour aide beaucoup.",
+        "Les mesures : une surface approximative suffit (longueur × largeur). Pas besoin d'être précis au centimètre, on vérifie lors de la visite.",
+        "Le délai : dites-nous si c'est urgent, prévu dans le mois ou pour plus tard. Cela nous aide à vous proposer une date réaliste."
+      ],
+      "en": [
+        "The more precise your request, the faster and more accurate the quote. Three things are enough to get started.",
+        "Photos: take the whole room or area, then one or two details (floor condition, a crack, a joint). Daylight helps a lot.",
+        "Measurements: an approximate area is enough (length × width). No need to be exact, we check during the visit.",
+        "Timing: tell us if it's urgent, planned within the month, or later. It helps us suggest a realistic date."
+      ]
+    }
+  },
+  {
+    "id": "carrelage-sur-carrelage",
+    "date": "2026-12-22",
+    "titre": { "fr": "Carreler sur l'ancien carrelage : est-ce possible ?", "en": "Tiling over old tiles: is it possible?" },
+    "photo": "p87",
+    "texte": {
+      "fr": [
+        "Souvent, oui. Poser le nouveau carrelage sur l'ancien évite la démolition : moins de poussière, moins de gravats, un chantier plus court.",
+        "Il faut cependant que l'ancien carrelage soit sain : bien collé, sans carreaux qui sonnent creux, et que la surépaisseur reste compatible avec les portes et les seuils.",
+        "C'est exactement ce que nous vérifions lors de la visite. Si le support ne convient pas, nous vous le disons et nous vous proposons la bonne solution."
+      ],
+      "en": [
+        "Often, yes. Laying new tiles over the old ones avoids demolition: less dust, less rubble, a shorter job.",
+        "The old tiles must be sound, though: well bonded, none sounding hollow, and the extra thickness must still suit doors and thresholds.",
+        "That is exactly what we check during the visit. If the base isn't suitable, we tell you and suggest the right solution."
+      ]
+    }
+  }
+]

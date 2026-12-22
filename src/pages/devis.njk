@@ -1,0 +1,94 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: devis
+permalink: "{{ site.routes.devis[lang] }}"
+layout: base.njk
+---
+{% set fr = lang == "fr" %}
+{% set intro = ("Trois étapes, environ deux minutes. Seuls les champs marqués d'une étoile sont obligatoires. Réponse " if fr else "Three steps, about two minutes. Only fields marked with a star are required. Reply ") + (site.delai_reponse | tr(lang)) + "." %}
+{% include "ph.njk" %}
+
+<section class="blk">
+<form class="fm" id="devis" action="{{ site.formulaire }}" method="POST" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="_subject" value="{{ 'Nouvelle demande de devis (site)' if fr else 'Nouvelle demande de devis — client anglophone (site EN)' }}">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="">
+  <input type="hidden" name="_autoresponse" value="{{ ('Merci, nous avons bien reçu votre demande de devis. Nous vous répondons ' + (site.delai_reponse | tr('fr')) + '. ') if fr else ('Thank you, we have received your quote request. We will reply ' + (site.delai_reponse | tr('en')) + '. ') }}{{ site.nom }} – {{ site.telephone }}">
+  <input type="hidden" name="Langue" value="{{ 'Français' if fr else 'Anglais' }}">
+  <input type="hidden" name="Travaux" value="">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <a href="{{ site.routes.merci[lang] }}" id="merci" hidden></a>
+
+  <ol class="fsteps" aria-hidden="true">
+    <li class="on"><i></i>1. {{ "Vos travaux" if fr else "Your project" }}</li>
+    <li><i></i>2. {{ "Le chantier" if fr else "The site" }}</li>
+    <li><i></i>3. {{ "Vos coordonnées" if fr else "Your details" }}</li>
+  </ol>
+
+  <fieldset class="step" data-step="0">
+    <legend>{{ "Vos travaux" if fr else "Your project" }}</legend>
+    <p class="lbl" id="ty-l">{{ "Type de travaux *" if fr else "Type of work *" }} <span class="soft">({{ "plusieurs choix possibles" if fr else "you can pick several" }})</span></p>
+    {% for u in services.univers %}
+    <p class="grp">{{ u.nom | tr(lang) }}</p>
+    <div class="grid" role="group" aria-labelledby="ty-l">
+      {% for s in u.services %}<label class="ck"><input type="checkbox" name="Travaux_choix" value="{{ s.fr }}"><span>{{ s | tr(lang) }}</span></label>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="grid" style="margin-top:8px"><label class="ck"><input type="checkbox" name="Travaux_choix" value="Autre"><span>{{ "Autre" if fr else "Other" }}</span></label></div>
+    <p class="err" id="ty-err" hidden>{{ "Choisissez au moins un type de travaux." if fr else "Please choose at least one type of work." }}</p>
+
+    <label for="f-msg">{{ "Décrivez votre projet" if fr else "Describe your project" }}</label>
+    <textarea id="f-msg" name="Description" rows="4" placeholder="{{ 'ex. refaire le sol du salon, environ 25 m², ancien carrelage blanc' if fr else 'e.g. new living-room floor, about 25 m², old white tiles' }}"></textarea>
+    <label for="f-com">{{ "Commune du chantier" if fr else "Town or village" }}</label>
+    <input id="f-com" name="Commune" autocomplete="address-level2" placeholder="Carcès, Cotignac…">
+  </fieldset>
+
+  <fieldset class="step" data-step="1">
+    <legend>{{ "Le chantier" if fr else "The site" }}</legend>
+    <div class="two">
+      <div><label for="f-surf">{{ "Surface approximative" if fr else "Approximate area" }}</label><input id="f-surf" name="Surface" placeholder="{{ 'ex. 25 m²' if fr else 'e.g. 25 m²' }}"></div>
+      <div><label for="f-del">{{ "Délai souhaité" if fr else "When?" }}</label>
+        <select id="f-del" name="Délai">
+          {% for o in (["Dès que possible", "Dans le mois", "Dans les 3 mois", "Pas pressé"] if fr else ["As soon as possible", "Within a month", "Within 3 months", "No rush"]) %}<option>{{ o }}</option>{% endfor %}
+        </select></div>
+    </div>
+    <label for="f-bud">{{ "Budget envisagé" if fr else "Budget" }} <span class="soft">({{ "facultatif" if fr else "optional" }})</span></label>
+    <select id="f-bud" name="Budget">
+      {% for o in (["Je ne sais pas", "Moins de 1 000 €", "1 000 à 5 000 €", "5 000 à 15 000 €", "Plus de 15 000 €"] if fr else ["Not sure", "Under €1,000", "€1,000 to €5,000", "€5,000 to €15,000", "Over €15,000"]) %}<option>{{ o }}</option>{% endfor %}
+    </select>
+    <label for="f-ph">{{ "Photos du chantier" if fr else "Photos of the site" }} <span class="soft">({{ "jusqu'à 5" if fr else "up to 5" }})</span></label>
+    <label class="drop" for="f-ph">
+      <span>{{ "Ajouter des photos depuis le téléphone ou l'ordinateur" if fr else "Add photos from your phone or computer" }}</span>
+      <input id="f-ph" type="file" name="attachment" accept="image/*" multiple>
+    </label>
+    <ul class="thumbs" id="thumbs" aria-live="polite"></ul>
+    <p class="soft small" id="ph-info"></p>
+  </fieldset>
+
+  <fieldset class="step" data-step="2">
+    <legend>{{ "Vos coordonnées" if fr else "Your details" }}</legend>
+    <div class="two">
+      <div><label for="f-nom">{{ "Nom *" if fr else "Name *" }}</label><input id="f-nom" name="Nom" required autocomplete="name"></div>
+      <div><label for="f-tel">{{ "Téléphone *" if fr else "Phone *" }}</label><input id="f-tel" name="Téléphone" type="tel" required autocomplete="tel" inputmode="tel" pattern="\+?[0-9 .]{8,}"></div>
+    </div>
+    <label for="f-mail">Email <span class="soft">({{ "pour recevoir une confirmation" if fr else "to get a confirmation" }})</span></label>
+    <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email">
+    <label for="f-cr">{{ "Créneaux pour une visite" if fr else "Best times for a visit" }}</label>
+    <input id="f-cr" name="Créneaux" placeholder="{{ 'ex. mardi après-midi, samedi matin' if fr else 'e.g. Tuesday afternoon, Saturday morning' }}">
+    <label for="f-qui">{{ "Vous êtes" if fr else "You are" }}</label>
+    <select id="f-qui" name="Profil">
+      {% for o in (["Particulier propriétaire", "Locataire", "Résidence secondaire", "Agence immobilière", "Commerce ou bureau"] if fr else ["Homeowner", "Tenant", "Second-home owner", "Estate agency", "Shop or office"]) %}<option>{{ o }}</option>{% endfor %}
+    </select>
+    <p class="soft small">{{ "Vos informations servent uniquement à répondre à votre demande." if fr else "Your information is only used to answer your request." }} <a href="{{ site.routes.confidentialite[lang] }}">{{ t.pages.confidentialite[lang][0] }}</a></p>
+  </fieldset>
+
+  <p class="err" id="send-err" hidden></p>
+  <div class="nav">
+    <button type="button" class="btn o" data-st="-1">{{ "Retour" if fr else "Back" }}</button>
+    <button type="button" class="btn" data-st="1">{{ "Continuer" if fr else "Continue" }}</button>
+    <button type="submit" class="btn" id="send">{{ "Envoyer ma demande" if fr else "Send my request" }}</button>
+  </div>
+</form>
+<p class="in center soft">{{ "Vous préférez appeler ?" if fr else "Prefer to call?" }} <a href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a></p>
+</section>

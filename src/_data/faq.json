@@ -1,0 +1,20 @@
+[
+  { "q": { "fr": "Le devis est-il gratuit ?", "en": "Is the quote free?" },
+    "r": { "fr": "Oui. Le devis est gratuit, détaillé poste par poste, et ne vous engage à rien.", "en": "Yes. The quote is free, itemised line by line, and you are under no obligation." } },
+  { "q": { "fr": "Sous combien de temps me répondez-vous ?", "en": "How quickly will you reply?" },
+    "r": { "fr": "Nous répondons à chaque demande sous 48 h. Pour une urgence, appelez directement.", "en": "We reply to every request within 48 hours. For an emergency, please call." } },
+  { "q": { "fr": "Où intervenez-vous ?", "en": "Which area do you cover?" },
+    "r": { "fr": "Dans le centre Var, à environ 40 km autour de Montfort-sur-Argens : Carcès, Cotignac, Correns et les communes alentour.", "en": "Central Var, about 40 km around Montfort-sur-Argens: Carcès, Cotignac, Correns and nearby villages." } },
+  { "q": { "fr": "Faites-vous la plomberie ou l'électricité ?", "en": "Do you do plumbing or electrical work?" },
+    "r": { "fr": "Non. Nous ne faisons ni plomberie, ni électricité, ni enrochement. Pour tout le reste du bâtiment, demandez-nous.", "en": "No. We don't do plumbing, electrical work or rock walls. For everything else, just ask." } },
+  { "q": { "fr": "Les prix sont-ils avec ou sans TVA ?", "en": "Do prices include VAT?" },
+    "r": { "fr": "Nous sommes une micro-entreprise : la TVA n'est pas applicable (art. 293 B du CGI). Le prix du devis est le prix que vous payez.", "en": "We are a micro-business: VAT does not apply (art. 293 B of the French tax code). The quoted price is the price you pay." } },
+  { "q": { "fr": "Pourquoi envoyer des photos avec ma demande ?", "en": "Why send photos with my request?" },
+    "r": { "fr": "Quelques photos nous aident à comprendre le chantier et à vous donner une première estimation plus vite, parfois avant même la visite.", "en": "A few photos help us understand the job and give you a first estimate faster, sometimes even before a visit." } },
+  { "q": { "fr": "Intervenez-vous en urgence ?", "en": "Do you handle emergencies?" },
+    "r": { "fr": "Oui, selon nos disponibilités. Appelez-nous du lundi au samedi : on fait le point avec vous au téléphone.", "en": "Yes, depending on availability. Call us Monday to Saturday and we'll assess the situation with you." } },
+  { "q": { "fr": "Travaillez-vous pour les agences et les commerces ?", "en": "Do you work for agencies and businesses?" },
+    "r": { "fr": "Oui : particuliers, propriétaires de résidences secondaires, agences immobilières, commerces et bureaux.", "en": "Yes: homeowners, second-home owners, estate agencies, shops and offices." } },
+  { "q": { "fr": "Puis-je vous écrire en anglais ?", "en": "Can I write to you in English?" },
+    "r": { "fr": "Oui, le formulaire de devis existe aussi en anglais.", "en": "Yes. This quote form is available in English, and you can write your message in English." } }
+]

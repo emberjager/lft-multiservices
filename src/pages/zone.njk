@@ -1,0 +1,25 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: zone
+permalink: "{{ site.routes.zone[lang] }}"
+layout: base.njk
+---
+{% set fr = lang == "fr" %}
+{% set intro = ("Nous intervenons dans le centre Var, à environ " if fr else "We work across Central Var, about ") + site.rayon_km + (" km autour de " if fr else " km around ") + site.ville + "." %}
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in az">
+    <div>
+      <h2>{{ "Communes desservies" if fr else "Towns and villages" }}</h2>
+      <div class="towns">{% for c in site.communes %}<span>{{ c }}</span>{% endfor %}<span>{{ t.ui.et_alentours[lang] }}</span></div>
+      <p class="soft" style="margin-top:18px">{{ "Votre commune n'est pas dans la liste ? Demandez-nous : si elle est dans le secteur, on vient." if fr else "Your village isn't listed? Ask us: if it's in the area, we'll come." }}</p>
+      <p><a class="btn" href="{{ site.routes.devis[lang] }}">{{ t.ui.demander_devis[lang] }}</a></p>
+    </div>
+    <div class="map">
+      <iframe title="{{ 'Carte de la zone d\'intervention' if fr else 'Service area map' }}" loading="lazy" referrerpolicy="no-referrer"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=5.78%2C43.22%2C6.47%2C43.72&amp;layer=mapnik&amp;marker=43.4727%2C6.1222"></iframe>
+      <p class="small soft">© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>
+    </div>
+  </div>
+</section>

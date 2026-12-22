@@ -1,0 +1,23 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: realisations
+permalink: "{{ site.routes.realisations[lang] }}"
+layout: base.njk
+---
+{% from "macros.njk" import figure %}
+{% set intro = "Quelques chantiers récents. Sur les photos avant / après, faites glisser le curseur pour comparer." if lang == "fr" else "Some recent jobs. On before / after photos, drag the slider to compare." %}
+{% include "ph.njk" %}
+
+<section class="blk" data-filter>
+  <div class="in">
+    <div class="chips" role="group" aria-label="Filtre">
+      <button type="button" class="chip on" data-f="" aria-pressed="true">{{ t.ui.tout[lang] }}</button>
+      {% for u in services.univers %}{% if u.id != "depannage" %}<button type="button" class="chip" data-f="{{ u.id }}" aria-pressed="false">{{ u.nom | tr(lang) }}</button>{% endif %}{% endfor %}
+    </div>
+    <div class="gal">
+      {% for r in realisations %}{{ figure(r, lang, t, services) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "cta-devis.njk" %}

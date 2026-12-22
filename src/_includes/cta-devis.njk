@@ -1,0 +1,18 @@
+{% from "macros.njk" import horaires %}
+<section class="dv blk">
+  <div class="in dv-g">
+    <div>
+      <h2>{{ "Un projet ? Parlons-en" if lang == "fr" else "A project? Let's talk" }}</h2>
+      <p>{{ "Décrivez vos travaux, ajoutez quelques photos : devis gratuit et réponse" if lang == "fr" else "Describe your project, add a few photos: free quote and a reply" }} {{ site.delai_reponse | tr(lang) }}.</p>
+      <div class="cta">
+        <a class="btn w" href="{{ site.routes.devis[lang] }}">{{ t.ui.demander_devis[lang] }}</a>
+        <a class="btn o" href="https://wa.me/{{ site.whatsapp }}?text={{ t.ui.wa_message[lang] | urlencode }}" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="hrs">
+      <b>{{ t.ui.horaires[lang] }}</b>
+      {{ horaires(site, lang) }}
+      <p>{{ t.ui.telephone[lang] }} : <a href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a><br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+  </div>
+</section>

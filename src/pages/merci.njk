@@ -1,0 +1,16 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: merci
+permalink: "{{ site.routes.merci[lang] }}"
+layout: base.njk
+noindex: true
+---
+{% set fr = lang == "fr" %}
+{% set intro = ("Nous vous répondons " if fr else "We will reply ") + (site.delai_reponse | tr(lang)) + (". Si vous avez donné votre email, une confirmation vous attend dans votre boîte." if fr else ". If you gave your email, a confirmation is waiting in your inbox.") %}
+{% include "ph.njk" %}
+<section class="blk">
+  <div class="in center">
+    <p>{{ "Une urgence ? Appelez directement le" if fr else "Urgent? Call us on" }} <a href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a>.</p>
+    <p class="cta" style="justify-content:center"><a class="btn" href="{{ site.routes.realisations[lang] }}">{{ t.ui.voir_real[lang] }}</a><a class="btn o" href="{{ site.routes.accueil[lang] }}">{{ t.nav.accueil[lang] }}</a></p>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: apropos
+permalink: "{{ site.routes.apropos[lang] }}"
+layout: base.njk
+---
+{% set fr = lang == "fr" %}
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in about">
+    <div class="about-ph">
+      {# Photo du gérant : déposer src/assets/img/gerant.jpg puis remplacer logo.jpg par gerant.jpg ci-dessous #}
+      <img src="/assets/img/logo.jpg" alt="{{ site.nom }}">
+    </div>
+    <div>
+      {% if fr %}
+      <h2>Un artisan local, un seul interlocuteur</h2>
+      <p>{{ site.nom }} est une entreprise du bâtiment installée à {{ site.ville }}, au cœur du Var. Nous intervenons chez les particuliers, les propriétaires de résidences secondaires, les agences immobilières, les commerces et les bureaux.</p>
+      <p>Notre idée est simple : <strong>trouver la meilleure solution pour le besoin de chaque client.</strong> Pas la plus chère, pas la plus compliquée : celle qui convient à votre maison et à votre budget.</p>
+      <p>Carrelage, terrasse, cloisons, isolation, extension ou petit dépannage : vous n'avez qu'un seul numéro à retenir. Le gérant suit votre chantier du premier appel jusqu'au dernier coup de balai.</p>
+      {% else %}
+      <h2>A local builder, one point of contact</h2>
+      <p>{{ site.nom }} is a building company based in {{ site.ville }}, in the heart of the Var. We work for homeowners, second-home owners, estate agencies, shops and offices.</p>
+      <p>Our idea is simple: <strong>find the best solution for each customer's needs.</strong> Not the most expensive or the most complicated, but the one that suits your home and your budget.</p>
+      <p>Tiling, terraces, partitions, insulation, extensions or small repairs: you only need one phone number. The owner follows your job from the first call to the final clean-up.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="blk bg-g">
+  <div class="in">
+    <h2>{{ "Ce qui compte pour nous" if fr else "What matters to us" }}</h2>
+    <div class="vals">
+      <div><b>{{ "Propreté" if fr else "Cleanliness" }}</b><p>{{ "On protège vos sols et vos meubles, on nettoie chaque soir et à la fin du chantier." if fr else "We protect your floors and furniture, and clean up every evening and at the end." }}</p></div>
+      <div><b>{{ "Conseil" if fr else "Advice" }}</b><p>{{ "On vous explique les options, leurs avantages et leurs limites, avant de chiffrer." if fr else "We explain the options, their pros and cons, before pricing." }}</p></div>
+      <div><b>{{ "Réactivité" if fr else "Responsiveness" }}</b><p>{{ "Réponse" if fr else "Reply" }} {{ site.delai_reponse | tr(lang) }}, {{ "joignable du lundi au samedi matin." if fr else "reachable Monday to Saturday morning." }}</p></div>
+      <div><b>{{ "Prix justes" if fr else "Fair prices" }}</b><p>{{ "Un devis détaillé, poste par poste. Micro-entreprise : pas de TVA." if fr else "An itemised quote. As a micro-business we charge no VAT." }}</p></div>
+    </div>
+    <div class="eng" style="margin-top:36px">{% for e in t.engagements %}<div><h3>{{ e[0] | tr(lang) }}</h3><p>{{ e[1] | tr(lang) }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <h2>{{ "En toute transparence" if fr else "Full transparency" }}</h2>
+    <ul class="facts">
+      <li>{{ site.legal.statut | tr(lang) }}</li>
+      <li>SIRET {{ site.legal.siret }}</li>
+      <li>{{ site.legal.chambre | tr(lang) }}</li>
+      <li>{{ site.legal.tva | tr(lang) }}</li>
+      {% if site.legal.assurance_decennale %}<li>{{ "Assurance décennale :" if fr else "10-year building insurance:" }} {{ site.legal.assurance_decennale }}</li>{% endif %}
+    </ul>
+  </div>
+</section>
+
+{% include "cta-devis.njk" %}

@@ -1,0 +1,36 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: confidentialite
+permalink: "{{ site.routes.confidentialite[lang] }}"
+layout: base.njk
+---
+{% set fr = lang == "fr" %}
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in prose">
+    {% if fr %}
+    <h2>Ce que nous recueillons</h2>
+    <p>Uniquement ce que vous nous envoyez par les formulaires : votre nom, votre téléphone, et si vous le souhaitez votre email, votre commune, la description de vos travaux et vos photos.</p>
+    <h2>Pourquoi</h2>
+    <p>Pour répondre à votre demande, vous rappeler et établir un devis. Rien d'autre : pas de publicité, pas de revente.</p>
+    <h2>Comment</h2>
+    <p>Les formulaires sont transmis par email au gérant via le service FormSubmit. Les demandes sont conservées le temps nécessaire au suivi de votre projet, et au plus 3 ans après notre dernier échange si aucun travail n'a été réalisé.</p>
+    <h2>Cookies et statistiques</h2>
+    <p>Ce site ne dépose aucun cookie publicitaire et n'utilise aucun outil de mesure d'audience. La carte de la page « Zone d'intervention » est fournie par OpenStreetMap.</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander à consulter, corriger ou supprimer vos informations en écrivant à <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+    {% else %}
+    <h2>What we collect</h2>
+    <p>Only what you send us through the forms: your name, your phone number and, if you wish, your email, town, project description and photos.</p>
+    <h2>Why</h2>
+    <p>To answer your request, call you back and prepare a quote. Nothing else: no advertising, no resale.</p>
+    <h2>How</h2>
+    <p>Forms are sent by email to the owner through the FormSubmit service. Requests are kept as long as needed to follow up your project, and at most 3 years after our last contact if no work was done.</p>
+    <h2>Cookies and analytics</h2>
+    <p>This site sets no advertising cookies and uses no analytics. The map on the "Service area" page is provided by OpenStreetMap.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your information by writing to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. You may also contact the French data authority, CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,98 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+pageKey: accueil
+permalink: "{{ site.routes.accueil[lang] }}"
+layout: base.njk
+---
+{% from "macros.njk" import ba, figure, horaires %}
+{% set R = site.routes %}
+{% set nb = services.univers | nbServices %}
+
+<section class="hero">
+  {{ ba("p87", "p65", lang, t, "hero-ba", true) }}
+  <div class="txt in">
+    <span class="kick">{{ site.slogan | tr(lang) }}</span>
+    {% if lang == "fr" %}
+    <h1>Tous vos travaux,<br>un seul artisan</h1>
+    <p>Intérieur, extérieur, gros œuvre et dépannage, de Carcès à Cotignac. Nous trouvons la meilleure solution pour votre besoin.</p>
+    {% else %}
+    <h1>All your building work,<br>one builder</h1>
+    <p>Interior, exterior, structural work and repairs, from Carcès to Cotignac. We find the best solution for your needs.</p>
+    {% endif %}
+    <div class="cta">
+      <a class="btn" href="{{ R.devis[lang] }}">{{ t.ui.demander_devis[lang] }}</a>
+      <a class="btn o" href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div><b>{{ "Devis gratuit" if lang == "fr" else "Free quote" }}</b><span>{{ "Réponse" if lang == "fr" else "Reply" }} {{ site.delai_reponse | tr(lang) }}</span></div>
+  <div><b>{{ site.avis.note }} / 5</b><span>{{ "Note sur" if lang == "fr" else "Rating on" }} {{ site.avis.source }}</span></div>
+  <div><b>{{ nb }} {{ "savoir-faire" if lang == "fr" else "trades" }}</b><span>{{ "Du sol au toit" if lang == "fr" else "From floor to roof" }}</span></div>
+  <div><b>{{ "Urgences" if lang == "fr" else "Emergencies" }}</b><span>{{ "Lun-sam, par téléphone" if lang == "fr" else "Mon-Sat, by phone" }}</span></div>
+</div>
+
+<section class="blk bg-g">
+  <div class="in">
+    <div class="svh">
+      <div>
+        <span class="kick">{{ t.nav.services[lang] }}</span>
+        <h2>{{ "Quatre univers, un seul numéro" if lang == "fr" else "Four areas, one phone number" }}</h2>
+        <p>{{ "Pas besoin de trois artisans : on s'occupe de tout, du sol au toit." if lang == "fr" else "No need for three different tradesmen: we handle it all, from floor to roof." }}</p>
+      </div>
+      <a class="btn o" href="{{ R.services[lang] }}">{{ t.ui.voir_tout[lang] }}</a>
+    </div>
+    <div class="uni">
+      {% for u in services.univers %}
+      <a class="uc" href="{{ R.services[lang] }}#{{ u.id }}">
+        <img src="/assets/img/{{ u.photo }}.jpg" alt="" loading="lazy" decoding="async">
+        <div><h3>{{ u.nom | tr(lang) }}</h3><ul>{% for s in u.services %}<li>{{ s | tr(lang) }}</li>{% endfor %}</ul></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="blk dark" data-filter>
+  <div class="in">
+    <div class="svh">
+      <div><span class="kick">{{ t.nav.realisations[lang] }}</span><h2>{{ "Nos derniers chantiers" if lang == "fr" else "Our latest jobs" }}</h2></div>
+      <div class="carnav"><button type="button" data-car="-1" aria-label="{{ t.ui.precedent[lang] }}">‹</button><button type="button" data-car="1" aria-label="{{ t.ui.suivant[lang] }}">›</button></div>
+    </div>
+    <div class="chips" role="group" aria-label="Filtre">
+      <button type="button" class="chip on" data-f="" aria-pressed="true">{{ t.ui.tout[lang] }}</button>
+      {% for u in services.univers %}{% if u.id != "depannage" %}<button type="button" class="chip" data-f="{{ u.id }}" aria-pressed="false">{{ u.nom | tr(lang) }}</button>{% endif %}{% endfor %}
+    </div>
+    <div class="car" tabindex="0">
+      {% for r in realisations %}{% if r.accueil %}{{ figure(r, lang, t, services) }}{% endif %}{% endfor %}
+    </div>
+    <p style="margin-top:22px"><a class="btn o" href="{{ R.realisations[lang] }}">{{ t.ui.voir_real[lang] }}</a></p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <span class="kick">{{ "Nos engagements" if lang == "fr" else "Our promises" }}</span>
+    <h2>{{ "Ce qu'on vous promet" if lang == "fr" else "What we promise you" }}</h2>
+    <div class="eng">{% for e in t.engagements %}<div><h3>{{ e[0] | tr(lang) }}</h3><p>{{ e[1] | tr(lang) }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="blk bg-g">
+  <div class="in az">
+    <div>
+      <span class="kick">{{ t.nav.avis[lang] }}</span>
+      {% include "score.njk" %}
+    </div>
+    <div>
+      <span class="kick">{{ t.nav.zone[lang] }}</span>
+      <h2>{{ "Centre Var, environ" if lang == "fr" else "Central Var, about" }} {{ site.rayon_km }} km</h2>
+      <p class="soft">{{ "Autour de Montfort-sur-Argens, en priorité :" if lang == "fr" else "Around Montfort-sur-Argens, mainly:" }}</p>
+      <div class="towns">{% for c in site.communes %}<span>{{ c }}</span>{% endfor %}<span>{{ t.ui.et_alentours[lang] }}</span></div>
+      <p><a href="{{ R.zone[lang] }}">{{ "Voir la carte" if lang == "fr" else "See the map" }} →</a></p>
+    </div>
+  </div>
+</section>
+
+{% include "cta-devis.njk" %}

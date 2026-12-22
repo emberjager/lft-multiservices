@@ -1,0 +1,22 @@
+{# Curseur avant / après. Sans JavaScript, on voit les deux photos côte à côte. #}
+{% macro ba(avant, apres, lang, t, cls="", eager=false) %}
+<div class="ba {{ cls }}" style="--x:50%">
+  <img src="/assets/img/{{ apres }}.jpg" alt="{{ t.ui.apres[lang] }}" {% if not eager %}loading="lazy"{% endif %} decoding="async">
+  <img class="av" src="/assets/img/{{ avant }}.jpg" alt="{{ t.ui.avant[lang] }}" {% if not eager %}loading="lazy"{% endif %} decoding="async">
+  <span class="ln" aria-hidden="true"></span>
+  <span class="tg l" aria-hidden="true">{{ t.ui.avant[lang] }}</span><span class="tg r" aria-hidden="true">{{ t.ui.apres[lang] }}</span>
+  <input type="range" min="0" max="100" value="50" aria-label="{{ t.ui.comparer[lang] }}">
+</div>
+{% endmacro %}
+
+{% macro figure(r, lang, t, services) %}
+{% set u = r.univers | nomUnivers(services.univers, lang) %}
+<figure data-c="{{ r.univers }}">
+  {% if r.avant %}{{ ba(r.avant, r.apres, lang, t) }}{% else %}<img src="/assets/img/{{ r.photo }}.jpg" alt="{{ r.titre | tr(lang) }}" loading="lazy" decoding="async">{% endif %}
+  <figcaption>{{ r.titre | tr(lang) }}<span>{{ u }} · {{ r.detail | tr(lang) }}{% if r.avant %} · {{ t.ui.avant[lang] | lower }} / {{ t.ui.apres[lang] | lower }}{% endif %}</span></figcaption>
+</figure>
+{% endmacro %}
+
+{% macro horaires(site, lang) %}
+<dl class="hours">{% for h in site.horaires %}<dt>{{ h.jours | tr(lang) }}</dt><dd>{{ h.heures }}</dd>{% endfor %}</dl>
+{% endmacro %}
