@@ -38,7 +38,7 @@
   },
 
   "formulaire": "https://formsubmit.co/lftmultiservices@gmail.com",
-  "formulaire_google": "",
+  "formulaire_google": "https://script.google.com/macros/s/AKfycbwqo7CeGz5DsvfMBEIYaxlc0y9fNQ1NAtDdcuryAeia9fv53OkCwRghT8vwsCEWsXMEvQ/exec",
 
   "langs": ["fr", "en"],
   "routes": {
