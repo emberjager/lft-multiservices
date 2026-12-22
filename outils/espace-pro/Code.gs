@@ -1,8 +1,8 @@
 /**
- * LFT Multi-Services · Espace Fab : les demandes du site, sur téléphone ou ordinateur.
+ * LFT Multi-Services · Mon espace pro : les demandes du site, sur téléphone ou ordinateur.
  *
  * C'est un projet Apps Script À PART du formulaire, déployé avec l'accès « Moi uniquement » :
- * seul le compte Google de Fab peut l'ouvrir. Marche à suivre : README du site, partie « Espace Fab ».
+ * seul le compte Google de Fab peut l'ouvrir. Marche à suivre : README du site, partie « Mon espace pro ».
  *
  * Ce que l'on peut y faire : voir les demandes (les plus récentes en haut), les filtrer par statut,
  * chercher un nom ou une commune, changer le statut, écrire des notes, appeler, écrire sur WhatsApp
@@ -12,7 +12,6 @@
 // Adresse du tableau « Demandes du site LFT » : ouvrez-le, copiez l'adresse du navigateur et collez-la ici.
 const TABLEAU = "";
 
-const SITE = "https://emberjager.github.io/lft-multiservices/";
 // Raccourcis affichés en bas de l'espace. Laissez une adresse vide pour masquer le bouton.
 const LIENS = [
   ["Agenda", "https://calendar.google.com/"],
@@ -20,7 +19,6 @@ const LIENS = [
   ["Tableau complet", TABLEAU],
   ["Tolteck", ""],
   ["Carte avis (QR)", ""],
-  ["Le site", SITE],
 ];
 
 const STATUTS = ["Nouveau", "Rappelé", "Visite prévue", "Devis envoyé", "Accepté", "Terminé", "Sans suite"];
@@ -30,7 +28,9 @@ const CHAMPS = ["Reçue le", "Statut", "Type", "Nom", "Téléphone", "Email", "C
 function doGet() {
   const reglages = { statuts: STATUTS, liens: LIENS.filter((l) => /^https?:\/\//.test(l[1])), pret: !!TABLEAU };
   return HtmlService.createHtmlOutput(PAGE.replace("/*REGLAGES*/null", JSON.stringify(reglages).replace(/</g, "\\u003c")))
-    .setTitle("Espace Fab · LFT Multi-Services")
+    .setTitle("Mon espace pro · LFT Multi-Services")
+    // Permet d'afficher l'espace dans la page « Mon espace pro » du site
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
@@ -125,7 +125,7 @@ textarea{min-height:60px;resize:vertical}
 .liens a{background:#fff;border:1px solid #c9ccce;border-radius:6px;padding:9px 12px;text-decoration:none;color:#1f2326;font-size:15px}
 .erreur{background:#fdecea;color:#7a1d14;border-radius:8px;padding:14px;margin:16px}
 </style></head><body>
-<header><h1><span>Espace Fab <small>LFT Multi-Services</small></span><button id="maj" type="button">Actualiser</button></h1>
+<header><h1><span>Mon espace pro <small>LFT Multi-Services</small></span><button id="maj" type="button">Actualiser</button></h1>
 <input id="q" type="search" placeholder="Chercher un nom, une commune, un numéro…" autocomplete="off"></header>
 <nav class="filtres" id="filtres" aria-label="Filtrer par statut"></nav>
 <main id="liste"><p class="vide">Chargement…</p></main>
