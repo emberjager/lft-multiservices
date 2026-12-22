@@ -1,6 +1,6 @@
 {
   "pages": {
-    "accueil":  { "fr": ["LFT Multi-Services · Artisan multi-services en Centre Var", "Carrelage, terrasses, placo, isolation, maçonnerie, dépannage : un seul artisan pour tous vos travaux autour de Montfort-sur-Argens, Carcès, Cotignac et Correns. Devis gratuit."],
+    "accueil":  { "fr": ["LFT Multi-Services · Multi-services du bâtiment en Centre Var", "Carrelage, terrasses, placo, isolation, maçonnerie, dépannage : un seul professionnel pour tous vos travaux autour de Montfort-sur-Argens, Carcès, Cotignac et Correns. Devis gratuit."],
                   "en": ["LFT Multi-Services · Multi-trade builder in Central Var", "Tiling, terraces, plasterboard, insulation, masonry, repairs: one builder for all your work around Montfort-sur-Argens, Carcès, Cotignac and Correns. Free quote."] },
     "services": { "fr": ["Nos services", "Intérieur, extérieur, gros œuvre, dépannage : la liste complète des travaux réalisés par LFT Multi-Services en Centre Var."],
                   "en": ["Our services", "Interior, exterior, structural work, repairs: the full list of work done by LFT Multi-Services in Central Var."] },
@@ -10,7 +10,7 @@
                   "en": ["Request a free quote", "Describe your project in 3 steps and add photos: free quote, reply within 48 hours."] },
     "contact":  { "fr": ["Contact", "Téléphone, WhatsApp, email ou demande de rappel : contactez LFT Multi-Services à Montfort-sur-Argens."],
                   "en": ["Contact", "Phone, WhatsApp, email or call-back request: contact LFT Multi-Services in Montfort-sur-Argens."] },
-    "apropos":  { "fr": ["À propos", "LFT Multi-Services, artisan local à Montfort-sur-Argens : notre façon de travailler et nos engagements."],
+    "apropos":  { "fr": ["À propos", "LFT Multi-Services, professionnel du bâtiment à Montfort-sur-Argens : notre façon de travailler et nos engagements."],
                   "en": ["About us", "LFT Multi-Services, a local builder in Montfort-sur-Argens: how we work and what we promise."] },
     "avis":     { "fr": ["Avis clients", "Ce que nos clients pensent de LFT Multi-Services."],
                   "en": ["Customer reviews", "What our customers think of LFT Multi-Services."] },

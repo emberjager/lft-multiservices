@@ -12,7 +12,7 @@ layout: base.njk
     <div>{% include "score.njk" %}</div>
     <div>
       <h2>{{ "Vous avez fait appel à nous ?" if fr else "Have we worked for you?" }}</h2>
-      <p>{{ "Votre avis aide d'autres habitants du Var à choisir leur artisan. Deux minutes suffisent." if fr else "Your review helps other people in the Var choose their builder. It only takes two minutes." }}</p>
+      <p>{{ "Votre avis aide d'autres habitants du Var à bien choisir pour leurs travaux. Deux minutes suffisent." if fr else "Your review helps other people in the Var choose their builder. It only takes two minutes." }}</p>
       <div class="cta">
         {% if site.avis.lien_google %}<a class="btn" href="{{ site.avis.lien_google }}" rel="noopener">{{ "Laisser un avis Google" if fr else "Leave a Google review" }}</a>{% endif %}
         {% if site.avis.lien %}<a class="btn{{ ' o' if site.avis.lien_google }}" href="{{ site.avis.lien }}" rel="noopener">{{ "Laisser un avis sur" if fr else "Leave a review on" }} {{ site.avis.source }}</a>{% endif %}

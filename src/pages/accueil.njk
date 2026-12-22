@@ -13,7 +13,7 @@ layout: base.njk
   <div class="txt in">
     <span class="kick">{{ site.slogan | tr(lang) }}</span>
     {% if lang == "fr" %}
-    <h1>Tous vos travaux,<br>un seul artisan</h1>
+    <h1>Tous vos travaux,<br>un seul interlocuteur</h1>
     <p>Intérieur, extérieur, gros œuvre et dépannage, de Carcès à Cotignac. Nous trouvons la meilleure solution pour votre besoin.</p>
     {% else %}
     <h1>All your building work,<br>one builder</h1>
@@ -39,7 +39,7 @@ layout: base.njk
       <div>
         <span class="kick">{{ t.nav.services[lang] }}</span>
         <h2>{{ "Quatre univers, un seul numéro" if lang == "fr" else "Four areas, one phone number" }}</h2>
-        <p>{{ "Pas besoin de trois artisans : on s'occupe de tout, du sol au toit." if lang == "fr" else "No need for three different tradesmen: we handle it all, from floor to roof." }}</p>
+        <p>{{ "Pas besoin de trois entreprises : on s'occupe de tout, du sol au toit." if lang == "fr" else "No need for three different tradesmen: we handle it all, from floor to roof." }}</p>
       </div>
       <a class="btn o" href="{{ R.services[lang] }}">{{ t.ui.voir_tout[lang] }}</a>
     </div>
