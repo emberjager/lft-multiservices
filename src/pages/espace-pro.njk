@@ -5,40 +5,27 @@
   layout: "base.njk",
   noindex: true,
   permalink: "/espace-pro/",
-  // Cette page ne contient aucune donnée client : seulement des liens.
-  // Les demandes s'affichent uniquement quand Google a vérifié que c'est le compte de Fab
-  // (script « Mon espace pro », déployé avec l'accès « Moi uniquement »).
+  // Écran de connexion : la page ne contient rien d'autre. Les demandes et les outils
+  // sont dans le script « Mon espace pro » (outils/espace-pro/Code.gs), déployé avec
+  // l'accès « Moi uniquement » : Google n'ouvre l'espace qu'au compte de Fab.
 }
 ---
-{% set E = site.espace_pro %}
 <section class="blk pro">
   <div class="in">
-    <h1>Mon espace pro</h1>
-    <p class="soft">Réservé au gérant. Les informations des clients ne s'affichent qu'une fois connecté avec le compte Google de l'entreprise&nbsp;: personne d'autre ne peut les voir.</p>
-
-    <h2>Les demandes</h2>
-    {% if E.app %}
-    <div class="cta">
-      <a class="btn" href="{{ E.app }}" target="_blank" rel="noopener">Ouvrir mes demandes en plein écran</a>
+    <div class="pro-login">
+      <img src="/assets/img/logo.jpg" alt="" width="100" height="64">
+      <h1>Mon espace pro</h1>
+      <p>Espace réservé au gérant de {{ site.nom }}.</p>
+      {% if site.espace_pro %}
+      <a class="btn" href="{{ site.espace_pro }}">🔒 Se connecter</a>
+      <p class="soft">Connexion sécurisée avec le compte Google de l'entreprise (identifiant et mot de passe). Tout autre compte est refusé.</p>
+      {% else %}
+      <p class="soft">L'espace n'est pas encore installé (README, partie «&nbsp;Mon espace pro&nbsp;»).</p>
+      {% endif %}
     </div>
-    <div class="pro-app">
-      <iframe src="{{ E.app }}" title="Mes demandes" loading="lazy"></iframe>
-    </div>
-    <p class="soft pro-note">Rien ne s'affiche ci-dessus, ou Google demande de se connecter&nbsp;? C'est normal sur iPhone et sur certains navigateurs&nbsp;: touchez «&nbsp;Ouvrir mes demandes en plein écran&nbsp;».</p>
-    {% else %}
-    <p class="pro-vide">Le suivi des demandes n'est pas encore installé (README, partie «&nbsp;Mon espace pro&nbsp;»). En attendant, les demandes arrivent par email et dans le tableau.</p>
-    {% endif %}
-
-    <h2>Mes outils</h2>
-    <ul class="pro-liens">
-      {% if E.tableau %}<li><a href="{{ E.tableau }}" target="_blank" rel="noopener"><b>Tableau des demandes</b><span>Toutes les demandes, dans Google Sheets</span></a></li>{% endif %}
-      <li><a href="{{ E.agenda }}" target="_blank" rel="noopener"><b>Agenda</b><span>Rendez-vous et visites de chantier</span></a></li>
-      <li><a href="{{ E.gmail }}" target="_blank" rel="noopener"><b>Emails</b><span>Les demandes du site arrivent ici</span></a></li>
-      <li><a href="{{ E.tolteck }}" target="_blank" rel="noopener"><b>Tolteck</b><span>Devis et factures</span></a></li>
-      <li><a href="{{ E.fiche_google }}" target="_blank" rel="noopener"><b>Fiche Google</b><span>Avis, horaires, photos sur Google Maps</span></a></li>
-      {% if site.avis.lien_google or site.avis.lien %}<li><a href="/avis/carte/"><b>Carte avis (QR code)</b><span>À montrer au client en fin de chantier</span></a></li>{% endif %}
-      {% if site.rendez_vous %}<li><a href="{{ site.routes.rdv.fr }}"><b>Page de prise de rendez-vous</b><span>Celle que voient les clients</span></a></li>{% endif %}
-      <li><a href="{{ E.modifier_site }}" target="_blank" rel="noopener"><b>Modifier le site</b><span>Textes, réalisations, avis (GitHub)</span></a></li>
-    </ul>
+    <details class="pro-aide">
+      <summary>Google affiche «&nbsp;Impossible d'ouvrir le fichier&nbsp;»&nbsp;?</summary>
+      <p>Plusieurs comptes Google sont connectés sur cet appareil, et Google a choisi un autre compte que celui de l'entreprise. Ouvrez une fenêtre de navigation privée et connectez-vous uniquement avec le compte de l'entreprise, ou déconnectez les autres comptes.</p>
+    </details>
   </div>
 </section>

@@ -41,15 +41,7 @@
   "formulaire": "https://formsubmit.co/lftmultiservices@gmail.com",
   "rendez_vous": "",
 
-  "espace_pro": {
-    "app": "https://script.google.com/macros/s/AKfycby8ok76cUw--D3IWDJ3MenC70di--11o2Ls0M6LUSVPR74K3KbI2iSt193kRqXhJiWP/exec",
-    "tableau": "https://docs.google.com/spreadsheets/d/1dUSnlQL_Ij3s__qf8a7_ZmfHewidB-g0Mlvh4Dqmrws/edit",
-    "agenda": "https://calendar.google.com/",
-    "gmail": "https://mail.google.com/",
-    "fiche_google": "https://business.google.com/",
-    "tolteck": "https://app.tolteck.com/",
-    "modifier_site": "https://github.com/emberjager/lft-multiservices/tree/main/src"
-  },
+  "espace_pro": "https://script.google.com/macros/s/AKfycby8ok76cUw--D3IWDJ3MenC70di--11o2Ls0M6LUSVPR74K3KbI2iSt193kRqXhJiWP/exec",
 
   "formulaire_google": "https://script.google.com/macros/s/AKfycbyhge54R810dgF5_rOMUkvda5iAhN3Np1lS6rBVWVmZTsZSzEEZDSoo9oMhKQAkO4hUgQ/exec",
 

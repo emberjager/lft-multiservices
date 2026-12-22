@@ -328,18 +328,13 @@ html:not(.js) #devis [data-st]{display:none}
 .p-rdv .cta{margin-bottom:20px}
 @media (max-width:720px){.p-rdv .rdv-grand{background:var(--bleu-f);border-color:var(--bleu-f);color:#fff}}
 
-/* Mon espace pro (page privée du gérant) */
+/* Mon espace pro (écran de connexion du gérant) */
 .p-espace_pro .fab{display:none}
-.pro h1{margin-top:0;font-size:clamp(34px,6vw,52px)}
-.pro h2{margin:34px 0 12px;font-size:clamp(24px,3.5vw,32px)}
-.pro-app{border:1px solid var(--ligne);border-radius:6px;overflow:hidden;background:#f4f4f2;margin-top:14px}
-.pro-app iframe{display:block;width:100%;height:min(80vh,900px);border:0}
-.pro-note{font-size:15px}
-.pro-vide{background:#fff;border:1px dashed var(--ligne);border-radius:6px;padding:16px}
-.pro-liens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.pro-liens a{display:block;height:100%;background:#fff;border:1px solid var(--ligne);border-left:4px solid var(--bleu);border-radius:6px;padding:14px 16px;text-decoration:none;color:var(--encre)}
-.pro-liens a:hover{border-color:var(--bleu)}
-.pro-liens b{display:block;font-size:18px}
-.pro-liens span{display:block;color:var(--doux);font-size:15px;margin-top:2px}
+.pro-login{max-width:440px;margin:0 auto;text-align:center;background:#fff;border:1px solid var(--ligne);border-radius:8px;padding:34px 26px}
+.pro-login img{border-radius:4px}
+.pro-login h1{margin:14px 0 6px;font-size:clamp(32px,6vw,44px)}
+.pro-login .btn{width:100%;margin:14px 0 6px;font-size:19px}
+.pro-login .soft{font-size:15px}
+.pro-aide{max-width:440px;margin:18px auto 0;color:var(--doux);font-size:15px}
+.pro-aide summary{cursor:pointer}
 .ft-pro{opacity:.7}
-@media (max-width:640px){.pro .cta .btn{width:100%;white-space:normal}.pro-app iframe{height:75vh}}

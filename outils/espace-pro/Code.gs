@@ -2,23 +2,27 @@
  * LFT Multi-Services · Mon espace pro : les demandes du site, sur téléphone ou ordinateur.
  *
  * C'est un projet Apps Script À PART du formulaire, déployé avec l'accès « Moi uniquement » :
- * seul le compte Google de Fab peut l'ouvrir. Marche à suivre : README du site, partie « Mon espace pro ».
+ * seul le compte Google de Fab peut l'ouvrir. Le bouton « Se connecter » de la page Mon espace pro du site mène ici. Marche à suivre : README du site, partie « Mon espace pro ».
  *
  * Ce que l'on peut y faire : voir les demandes (les plus récentes en haut), les filtrer par statut,
  * chercher un nom ou une commune, changer le statut, écrire des notes, appeler, écrire sur WhatsApp
  * ou par email. Tout est enregistré dans le tableau « Demandes du site LFT ».
  */
 
-// Adresse du tableau « Demandes du site LFT » : ouvrez-le, copiez l'adresse du navigateur et collez-la ici.
-const TABLEAU = "";
+// Adresse du tableau « Demandes du site LFT » (ouvrez-le et copiez l'adresse du navigateur).
+const TABLEAU = "https://docs.google.com/spreadsheets/d/1dUSnlQL_Ij3s__qf8a7_ZmfHewidB-g0Mlvh4Dqmrws/edit";
 
-// Raccourcis affichés en bas de l'espace. Laissez une adresse vide pour masquer le bouton.
+const SITE = "https://emberjager.github.io/lft-multiservices/";
+// « Mes outils », en bas de l'espace : [titre, description, adresse]. Laissez l'adresse vide pour masquer la tuile.
 const LIENS = [
-  ["Agenda", "https://calendar.google.com/"],
-  ["Gmail", "https://mail.google.com/"],
-  ["Tableau complet", TABLEAU],
-  ["Tolteck", ""],
-  ["Carte avis (QR)", ""],
+  ["Tableau des demandes", "Toutes les demandes, dans Google Sheets", TABLEAU],
+  ["Agenda", "Rendez-vous et visites de chantier", "https://calendar.google.com/"],
+  ["Emails", "Les demandes du site arrivent ici", "https://mail.google.com/"],
+  ["Tolteck", "Devis et factures", "https://www.tolteck.com/"],
+  ["Fiche Google", "Avis, horaires, photos sur Google Maps", "https://business.google.com/"],
+  ["Carte avis (QR code)", "À montrer au client en fin de chantier", ""], // quand le lien d'avis sera prêt : SITE + "avis/carte/"
+  ["Modifier le site", "Textes, réalisations, avis (GitHub)", "https://github.com/emberjager/lft-multiservices/tree/main/src"],
+  ["Voir le site", "Comme le voient les clients", SITE],
 ];
 
 const STATUTS = ["Nouveau", "Rappelé", "Visite prévue", "Devis envoyé", "Accepté", "Terminé", "Sans suite"];
@@ -26,11 +30,9 @@ const CHAMPS = ["Reçue le", "Statut", "Type", "Nom", "Téléphone", "Email", "C
   "Autres infos", "Photos", "Langue", "Notes", "Avis demandé le"];
 
 function doGet() {
-  const reglages = { statuts: STATUTS, liens: LIENS.filter((l) => /^https?:\/\//.test(l[1])), pret: !!TABLEAU };
+  const reglages = { statuts: STATUTS, liens: LIENS.filter((l) => /^https?:\/\//.test(l[2])), pret: !!TABLEAU };
   return HtmlService.createHtmlOutput(PAGE.replace("/*REGLAGES*/null", JSON.stringify(reglages).replace(/</g, "\\u003c")))
     .setTitle("Mon espace pro · LFT Multi-Services")
-    // Permet d'afficher l'espace dans la page « Mon espace pro » du site
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
@@ -121,15 +123,20 @@ label.st{display:block;font-size:13px;color:#5c636a;margin-top:6px}
 select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid #c9ccce;border-radius:6px;background:#fff}
 textarea{min-height:60px;resize:vertical}
 .ok{font-size:13px;color:#1d7f43;min-height:18px}.ko{color:#b42318}
-.liens{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px 30px;max-width:860px;margin:0 auto}
-.liens a{background:#fff;border:1px solid #c9ccce;border-radius:6px;padding:9px 12px;text-decoration:none;color:#1f2326;font-size:15px}
+.outils{max-width:860px;margin:0 auto;padding:8px 16px 30px}
+.outils h2{font-size:18px;margin:10px 0 10px}
+.liens{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.liens a{display:block;background:#fff;border:1px solid #dfe1e2;border-left:4px solid #1e8fe0;border-radius:6px;padding:12px 14px;text-decoration:none;color:#1f2326}
+.liens b{display:block;font-size:16px}.liens span{display:block;color:#5c636a;font-size:14px;margin-top:2px}
+.sortie{display:inline-block;margin-top:16px;color:#5c636a;font-size:14px}
 .erreur{background:#fdecea;color:#7a1d14;border-radius:8px;padding:14px;margin:16px}
 </style></head><body>
 <header><h1><span>Mon espace pro <small>LFT Multi-Services</small></span><button id="maj" type="button">Actualiser</button></h1>
 <input id="q" type="search" placeholder="Chercher un nom, une commune, un numéro…" autocomplete="off"></header>
 <nav class="filtres" id="filtres" aria-label="Filtrer par statut"></nav>
 <main id="liste"><p class="vide">Chargement…</p></main>
-<nav class="liens" id="liens" aria-label="Raccourcis"></nav>
+<section class="outils"><h2>Mes outils</h2><nav class="liens" id="liens" aria-label="Mes outils"></nav>
+<a class="sortie" href="https://accounts.google.com/Logout">Se déconnecter (ordinateur partagé)</a></section>
 <script>
 var R=/*REGLAGES*/null;
 var COUL={"Nouveau":"#f2b705","Rappelé":"#8a6d3b","Visite prévue":"#7c3aed","Devis envoyé":"#1474c4","Accepté":"#1d7f43","Terminé":"#9aa0a6","Sans suite":"#b42318"};
@@ -175,6 +182,6 @@ function enregistrer(d,champ,val,ok,fait){ok.className="ok";ok.textContent="Enre
   google.script.run.withSuccessHandler(function(r){if(r){fait();ok.textContent="Enregistré ✓";setTimeout(function(){ok.textContent=""},2500)}else{ok.className="ok ko";ok.textContent="Demande introuvable : actualisez la page."}})
   .withFailureHandler(function(e){ok.className="ok ko";ok.textContent="Pas enregistré : "+(e&&e.message||e)}).modifier(d.id,champ,val)}
 document.getElementById("q").oninput=afficher;document.getElementById("maj").onclick=charger;
-var L=document.getElementById("liens");R.liens.forEach(function(x){L.appendChild(el("a",{href:x[1],target:"_blank",rel:"noopener"},x[0]))});
+var L=document.getElementById("liens");R.liens.forEach(function(x){var a=el("a",{href:x[2],target:"_blank",rel:"noopener"});a.appendChild(el("b",{},x[0]));a.appendChild(el("span",{},x[1]));L.appendChild(a)});
 if(!R.pret)erreur("collez l'adresse du tableau dans TABLEAU, en haut du script, puis déployez une nouvelle version.");else charger();
 </script></body></html>`;
