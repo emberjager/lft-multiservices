@@ -1,0 +1,36 @@
+---
+permalink: /sw.js
+eleventyExcludeFromCollections: true
+---
+/* LFT Multi-Services · fonctionnement hors ligne de l'application.
+   Pages : réseau d'abord (toujours à jour), copie gardée pour le hors-ligne.
+   Fichiers du site (css, js, images, polices) : copie d'abord, rafraîchie en arrière-plan.
+   Rien d'autre n'est intercepté : formulaires, Google, cartes, WhatsApp passent directement. */
+const VERSION = "lft-{{ env.build }}";
+const BASE = new URL("./", self.registration.scope).href;
+const PRECACHE = ["", "hors-ligne/", "assets/css/style.css", "assets/js/main.js", "assets/img/logo.jpg",
+  "assets/img/icon-192.png", "assets/fonts/barlow-condensed-latin-700-normal.woff2"{% for k in ["contact", "devis", "services"] %}, "{{ site.routes[k].fr | replace('/', '', 1) }}"{% endfor %}].map((p) => BASE + p);
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(PRECACHE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", (e) => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== "GET" || !r.url.startsWith(BASE) || u.pathname.includes("/espace-pro")) return;
+  if (r.mode === "navigate") {
+    e.respondWith(fetch(r).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(r, copy)); }
+      return res;
+    }).catch(() => caches.match(r, { ignoreSearch: true }).then((m) => m || caches.match(BASE + "hors-ligne/"))));
+    return;
+  }
+  if (u.pathname.includes("/assets/")) {
+    e.respondWith(caches.match(r).then((m) => {
+      const net = fetch(r).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(r, copy)); } return res; });
+      return m || net;
+    }));
+  }
+});

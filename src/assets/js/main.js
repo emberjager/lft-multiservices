@@ -192,3 +192,27 @@
   /* Retour arrière depuis la page merci : on réactive tout */
   window.addEventListener("pageshow", () => { boxes.forEach((b) => (b.disabled = false)); if (file) file.disabled = false; send.disabled = false; send.textContent = fr ? "Envoyer ma demande" : "Send my request"; });
 })();
+
+/* Application : hors ligne + bouton « Installer l'application » */
+(() => {
+  const man = document.querySelector('link[rel="manifest"]');
+  if (man && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register(new URL("sw.js", man.href)).catch(() => {}));
+  }
+  const installee = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const btns = [...document.querySelectorAll(".m-app")];
+  if (installee || !btns.length) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const show = (fn) => btns.forEach((b) => { b.hidden = false; b.onclick = fn; });
+  // Android, ordinateur (Chrome, Edge, Samsung) : la vraie fenêtre d'installation
+  let evt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    if (ios) return;
+    e.preventDefault(); evt = e;
+    show(async () => { evt.prompt(); const r = await evt.userChoice; if (r.outcome === "accepted") btns.forEach((b) => (b.hidden = true)); evt = null; });
+  });
+  window.addEventListener("appinstalled", () => btns.forEach((b) => (b.hidden = true)));
+  // iPhone / iPad : Apple n'a pas de bouton, on explique les 3 gestes
+  const dlg = document.querySelector(".app-ios");
+  if (ios && dlg && dlg.showModal) show(() => dlg.showModal());
+})();

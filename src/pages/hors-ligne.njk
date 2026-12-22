@@ -1,0 +1,21 @@
+---js
+{
+  lang: "fr",
+  pageKey: "hors_ligne",
+  layout: "base.njk",
+  noindex: true,
+  eleventyExcludeFromCollections: true,
+  permalink: "/hors-ligne/",
+  // Page affichée par l'application quand il n'y a pas de réseau et que la page demandée n'a jamais été ouverte.
+}
+---
+<section class="blk">
+  <div class="in prose hl">
+    <p class="big">📵</p>
+    <h1>Pas de connexion internet</h1>
+    <p>Cette page n'est pas encore disponible hors ligne. <b>Vous pouvez quand même nous appeler :</b></p>
+    <p><a class="btn" href="tel:{{ site.telephone_lien }}">Appeler le {{ site.telephone }}</a></p>
+    <p><button class="btn o" type="button" onclick="location.reload()">Réessayer</button></p>
+    <p class="soft" lang="en">No internet connection. You can still call us: {{ site.telephone }}.</p>
+  </div>
+</section>

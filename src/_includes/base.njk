@@ -6,7 +6,7 @@
 <html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% if pageKey == "accueil" %}{{ P[0] }}{% else %}{{ P[0] }} · {{ site.nom }}{% endif %}</title>
 <meta name="description" content="{{ P[1] }}">
 {% if noindex %}<meta name="robots" content="noindex">{% endif %}
@@ -25,6 +25,11 @@
 <meta name="theme-color" content="#2b2f33">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LFT">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -63,6 +68,7 @@
   <button class="burg" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ t.ui.menu[lang] }}"><i></i><i></i><i></i></button>
   <nav class="menu" id="menu" aria-label="{{ t.ui.menu[lang] }}">
     {% for k in ["accueil", "services", "realisations", "devis", "rdv", "apropos", "avis", "zone", "conseils", "faq", "contact"] %}{% if k != "rdv" or site.rendez_vous %}<a href="{{ R[k][lang] }}"{% if pageKey == k %} aria-current="page"{% endif %}>{{ t.nav[k][lang] }}</a>{% endif %}{% endfor %}
+    <button type="button" class="m-app" hidden>📲 {{ "Installer l'application" if lang == "fr" else "Install the app" }}</button>
     <a href="/espace-pro/" class="m-pro" rel="nofollow"{% if pageKey == "espace_pro" %} aria-current="page"{% endif %}>🔒 Mon espace pro</a>
     <a href="{{ R[pageKey][autre] if R[pageKey] else R.accueil[autre] }}" hreflang="{{ autre }}" lang="{{ autre }}" class="m-lang">{{ t.ui.autre_langue[lang] }}</a>
   </nav>
@@ -92,6 +98,7 @@
       <a href="{{ R.services[lang] }}">{{ t.nav.services[lang] }}</a> · <a href="{{ R.realisations[lang] }}">{{ t.nav.realisations[lang] }}</a> · <a href="{{ R.devis[lang] }}">{{ t.nav.devis[lang] }}</a><br>
       <a href="{{ R.zone[lang] }}">{{ t.nav.zone[lang] }}</a> · <a href="{{ R.faq[lang] }}">{{ t.nav.faq[lang] }}</a><br>
       <a href="{{ R.mentions[lang] }}">{{ t.pages.mentions[lang][0] }}</a> · <a href="{{ R.confidentialite[lang] }}">{{ t.pages.confidentialite[lang][0] }}</a><br>
+      <button type="button" class="ft-app m-app" hidden>{{ "Installer l'application" if lang == "fr" else "Install the app" }}</button>
       <a href="/espace-pro/" class="ft-pro" rel="nofollow">Mon espace pro</a>
     </div>
   </div>
@@ -102,6 +109,16 @@
   <a class="w" href="{{ wa }}" rel="noopener">WhatsApp</a>
   <a class="u" href="tel:{{ site.telephone_lien }}" aria-label="{{ t.ui.urgence[lang] }} : {{ t.ui.appeler[lang] | lower }} {{ site.telephone }}">{{ t.ui.urgence[lang] }}</a>
 </div>
+
+<dialog class="app-ios" aria-labelledby="app-ios-t">
+  <h2 id="app-ios-t">{{ "Installer l'application" if lang == "fr" else "Install the app" }}</h2>
+  <ol>
+    <li>{{ ("Touchez le bouton <b>Partager</b>" if lang == "fr" else "Tap the <b>Share</b> button") | safe }} <span class="ico" aria-hidden="true">⬆︎</span> {{ "en bas de Safari (ou en haut sur iPad)." if lang == "fr" else "at the bottom of Safari (top on iPad)." }}</li>
+    <li>{{ ("Choisissez <b>Sur l'écran d'accueil</b>." if lang == "fr" else "Choose <b>Add to Home Screen</b>.") | safe }}</li>
+    <li>{{ ("Touchez <b>Ajouter</b> : l'icône LFT apparaît avec vos applications." if lang == "fr" else "Tap <b>Add</b>: the LFT icon appears with your apps.") | safe }}</li>
+  </ol>
+  <form method="dialog"><button class="btn">{{ "Compris" if lang == "fr" else "Got it" }}</button></form>
+</dialog>
 
 <script src="/assets/js/main.js" defer></script>
 </body>

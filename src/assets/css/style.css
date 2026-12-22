@@ -338,3 +338,18 @@ html:not(.js) #devis [data-st]{display:none}
 .pro-aide{max-width:440px;margin:18px auto 0;color:var(--doux);font-size:15px}
 .pro-aide summary{cursor:pointer}
 .ft-pro{opacity:.7}
+/* Application installée */
+.hd{padding-top:max(10px,env(safe-area-inset-top))}
+.menu .m-app{display:block;width:100%;text-align:left;padding:11px 0;border:0;border-bottom:1px solid #ffffff22;background:none;color:var(--bleu-c);font:600 16px Barlow,sans-serif;cursor:pointer}
+.menu .m-app[hidden],.ft-app[hidden]{display:none}
+.ft-app{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;margin-right:.6em}
+.app-ios{max-width:min(420px,calc(100% - 32px));border:0;border-radius:8px;padding:22px 22px 18px;box-shadow:0 20px 60px #0007}
+.app-ios::backdrop{background:#000a}
+.app-ios h2{margin:0 0 10px}
+.app-ios ol{padding-left:1.2em;margin:0 0 16px;line-height:1.5}
+.app-ios li{margin-bottom:8px}
+.app-ios .ico{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 5px;font-size:13px}
+.hl{text-align:center;padding:30px 0}
+.hl .big{font-size:56px;margin:0}
+.p-hors_ligne .fab{display:none}
+@media (display-mode:standalone){.ft-app,.menu .m-app{display:none!important}}

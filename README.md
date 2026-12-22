@@ -168,3 +168,12 @@ npm run build    # construit le site dans _site/
 ## Plus tard
 
 Espace client, signature et acompte en ligne, notifications par SMS ou WhatsApp. Les devis et les factures passent par Tolteck. Le site pourra renvoyer vers les devis Tolteck plutôt que de refaire ces outils.
+
+## Application mobile (site installable)
+
+Le site s'installe comme une application, sans passer par un store : icône LFT, plein écran, pages déjà vues lisibles hors ligne.
+
+- **Android / ordinateur** : menu ☰ → « Installer l'application » (ou le menu du navigateur → Installer).
+- **iPhone / iPad** : dans Safari, Partager → « Sur l'écran d'accueil ». Le bouton du menu ☰ montre la marche à suivre.
+- Fichiers : `src/manifest.njk` (nom, couleurs, raccourcis), `src/sw.njk` (hors ligne), `src/pages/hors-ligne.njk`, icônes `src/assets/img/icon-*.png`.
+- Les mises à jour du site arrivent toutes seules dans l'application : rien à republier.
