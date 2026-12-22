@@ -1,4 +1,5 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import QRCode from "qrcode";
 
 export default function (cfg) {
   // Préfixe les liens (/services/ → /nom-du-depot/services/) tant que le site
@@ -16,6 +17,11 @@ export default function (cfg) {
     const u = univers.find((x) => x.id === id);
     return u ? u.nom[lang] : "";
   });
+
+  // {{ lien | qr | safe }} : QR code (image SVG) qui ouvre ce lien quand on le scanne
+  cfg.addAsyncFilter("qr", async (lien) =>
+    lien ? QRCode.toString(String(lien), { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#2b2f33", light: "#ffffff" } }) : ""
+  );
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },

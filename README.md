@@ -8,7 +8,7 @@ Tout le contenu courant se trouve dans le dossier `src/_data/`. On peut modifier
 
 | Je veux changer… | Fichier |
 |---|---|
-| Téléphone, email, horaires, délai de réponse, communes, note AlloVoisins | `src/_data/site.json` |
+| Téléphone, email, horaires, délai de réponse, communes, note AlloVoisins, lien de rendez-vous, liens d'avis | `src/_data/site.json` |
 | Les services et leurs descriptions | `src/_data/services.json` |
 | Les photos de chantiers | `src/_data/realisations.json` + la photo dans `src/assets/img/` |
 | Les questions fréquentes | `src/_data/faq.json` |
@@ -50,7 +50,10 @@ Indiquez aussi le lien du profil AlloVoisins dans `"lien"`.
 - [ ] `site.json` → `avis.lien` : lien vers le profil AlloVoisins.
 - [ ] Photo du gérant : déposer `src/assets/img/gerant.jpg`, puis dans `src/pages/apropos.njk` remplacer `logo.jpg` par `gerant.jpg`.
 - [ ] Assurance décennale, une fois signée : `legal.assurance_decennale`, par exemple `"Compagnie X, contrat n° …, valable en France"`.
-- [ ] Formulaires : installer le script Google (voir ci-dessous).
+- [x] Formulaires : script Google installé (22/12/2026).
+- [ ] Mettre à jour le script pour le tableau des demandes (voir « Mettre à jour le script »).
+- [ ] Rendez-vous en ligne : créer l'agenda de réservation (voir « Rendez-vous en ligne »).
+- [ ] Avis Google : créer la fiche Google Business, puis renseigner le lien (voir « Avis Google »).
 
 ## Formulaires : installer le script Google (une seule fois, environ 10 minutes)
 
@@ -61,7 +64,7 @@ En attendant que le script soit installé, le site utilise FormSubmit : c'est pl
 1. Connectez-vous à Google avec **lftmultiservices@gmail.com**, puis ouvrez **script.google.com** et cliquez sur **Nouveau projet**.
 2. Effacez le contenu affiché, puis collez tout le fichier `outils/google-formulaire/Code.gs`.
 3. Renommez le projet en haut à gauche (par exemple « Formulaires site LFT »), puis enregistrez (icône disquette).
-4. Dans la liste en haut, choisissez la fonction **test**, puis cliquez sur **Exécuter**.
+4. Dans la liste en haut, choisissez la fonction **installer**, puis cliquez sur **Exécuter**.
 5. Google demande une autorisation :
    - Cliquez sur **Examiner les autorisations**, puis choisissez le compte.
    - Un écran indique « Google n'a pas validé cette application ». C'est normal, puisque c'est votre propre script. Cliquez sur **Paramètres avancés**, puis sur **Accéder à Formulaires site LFT (non sécurisé)**.
@@ -77,6 +80,57 @@ En attendant que le script soit installé, le site utilise FormSubmit : c'est pl
 Pour vérifier que le script est en service, ouvrez son adresse dans un navigateur : la page doit afficher « OK ».
 
 Pour modifier le script plus tard, faites **Déployer → Gérer les déploiements → ✏️ → Version : Nouvelle version**. L'adresse ne change pas.
+
+## Mettre à jour le script (tableau des demandes et demandes d'avis)
+
+La nouvelle version du script `outils/google-formulaire/Code.gs` ajoute :
+- **un tableau Google Sheets « Demandes du site LFT »**, créé tout seul dans le Drive de Fab. Chaque demande du site y arrive en haut, avec une colonne **Statut** : Nouveau, Rappelé, Visite prévue, Devis envoyé, Accepté, Terminé, Sans suite. La colonne **Notes** est libre. On peut l'ouvrir sur téléphone avec l'application Google Sheets ;
+- **la demande d'avis automatique** : quand une ligne passe à **Terminé** et que le client a laissé son email, il reçoit le lendemain vers 10 h un email de remerciement avec le lien pour laisser un avis. Il ne le reçoit qu'une fois, et la date d'envoi est notée dans « Avis demandé le ». Si vous changez d'avis avant 10 h, il suffit de remettre l'ancien statut.
+
+Pour l'installer, sur le compte de Fab :
+1. Sur **script.google.com**, ouvrez le projet du formulaire. Remplacez tout le code par le nouveau `Code.gs`, puis enregistrez.
+2. En haut, choisissez la fonction **installer**, puis cliquez sur **Exécuter**. Google redemande l'autorisation, car le script a maintenant besoin de Google Sheets et d'une tâche programmée : **Paramètres avancés → Accéder à… → Autoriser**.
+3. Un email « Test du formulaire » arrive avec le lien du tableau.
+4. Cliquez sur **Déployer → Gérer les déploiements**, puis sur le crayon ✏️. Dans **Version**, choisissez **Nouvelle version**, puis cliquez sur **Déployer**. L'adresse `/exec` ne change pas et le site n'a rien à modifier.
+
+Dans le tableau, l'onglet **Réglages** contient :
+- le lien pour laisser un avis. Tant qu'il est vide, aucune demande d'avis ne part ;
+- l'interrupteur Oui / Non ;
+- les messages en français et en anglais. `{nom}` et `{lien}` y sont remplacés automatiquement.
+
+Ne renommez pas les titres des colonnes. Vous pouvez en revanche ajouter des colonnes ou les déplacer.
+
+## Rendez-vous en ligne (agenda de réservation Google)
+
+Le client choisit lui-même un créneau de visite. Le rendez-vous s'ajoute à l'agenda Google de Fab, et le client reçoit une confirmation par email.
+
+1. Sur le compte de Fab, ouvrez **calendar.google.com**, puis cliquez sur **Créer → Agenda de réservation**.
+2. Réglez l'agenda :
+   - Titre : « Visite de chantier (devis gratuit) ».
+   - Durée : par exemple 1 h.
+   - Disponibilités : les jours et heures où Fab peut se déplacer.
+   - Dans les paramètres des rendez-vous réservés : du temps libre entre deux rendez-vous, pour la route, et un délai minimal avant un rendez-vous, par exemple 24 h.
+   - Lieu : « Chez le client ».
+3. Dans **Formulaire de réservation**, ajoutez si possible les champs **Téléphone** et **Adresse du chantier**. Avec un compte Gmail gratuit, certaines options sont réservées à la version payante : la page du site demande de toute façon au client d'indiquer ces informations.
+4. Enregistrez, puis cliquez sur **Partager → Site Web intégré** et copiez seulement l'adresse qui suit `src="` (elle contient `/appointments/schedules/`).
+5. Collez-la dans `src/_data/site.json`, à la ligne `"rendez_vous": "…"`. Le site ajoute alors tout seul :
+   - la page « Prendre rendez-vous » ;
+   - un lien dans le menu ;
+   - un encadré sur la page Contact ;
+   - un bouton sur la page « Merci ».
+
+Tant que la ligne est vide, rien de tout cela n'apparaît.
+
+## Avis Google
+
+1. Créez la fiche **Google Business Profile** (business.google.com) avec le compte de Fab. Choisissez une zone desservie sans afficher d'adresse. Google envoie un code de validation.
+2. Dans la fiche, cliquez sur **Demander des avis** et copiez le lien (il commence par `https://g.page/r/…`).
+3. Collez ce lien :
+   - dans `src/_data/site.json`, à la ligne `"lien_google": "…"` de la partie `avis`. La page Avis affiche alors un bouton « Laisser un avis Google » et un QR code ;
+   - dans l'onglet **Réglages** du tableau des demandes, pour les emails automatiques.
+4. Une **carte avis** est créée à l'adresse `…/avis/carte/`. Elle affiche un grand QR code à montrer au client en fin de chantier. Ouvrez-la sur le téléphone de Fab et ajoutez-la à l'écran d'accueil. On peut aussi l'imprimer. Elle n'apparaît ni dans le menu ni dans Google.
+
+Sans lien Google, la page et la carte utilisent le lien AlloVoisins (`"lien"`), s'il est rempli.
 
 ## Mettre en ligne sur GitHub (une seule fois)
 
@@ -100,6 +154,6 @@ npm start        # aperçu sur http://localhost:8080, se met à jour à chaque m
 npm run build    # construit le site dans _site/
 ```
 
-## Étape 2 (plus tard)
+## Plus tard
 
-Espace client, prise de rendez-vous en ligne, signature, acompte, notifications par SMS ou WhatsApp, traduction des messages. Les devis et les factures passent par Tolteck. Le site pourra renvoyer vers les devis Tolteck plutôt que de refaire ces outils.
+Espace client, signature et acompte en ligne, notifications par SMS ou WhatsApp. Les devis et les factures passent par Tolteck. Le site pourra renvoyer vers les devis Tolteck plutôt que de refaire ces outils.

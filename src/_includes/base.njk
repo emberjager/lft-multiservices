@@ -62,7 +62,7 @@
   <a class="btn hd-devis" href="{{ R.devis[lang] }}">{{ t.nav.devis[lang] }}</a>
   <button class="burg" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ t.ui.menu[lang] }}"><i></i><i></i><i></i></button>
   <nav class="menu" id="menu" aria-label="{{ t.ui.menu[lang] }}">
-    {% for k in ["accueil", "services", "realisations", "devis", "apropos", "avis", "zone", "conseils", "faq", "contact"] %}<a href="{{ R[k][lang] }}"{% if pageKey == k %} aria-current="page"{% endif %}>{{ t.nav[k][lang] }}</a>{% endfor %}
+    {% for k in ["accueil", "services", "realisations", "devis", "rdv", "apropos", "avis", "zone", "conseils", "faq", "contact"] %}{% if k != "rdv" or site.rendez_vous %}<a href="{{ R[k][lang] }}"{% if pageKey == k %} aria-current="page"{% endif %}>{{ t.nav[k][lang] }}</a>{% endif %}{% endfor %}
     <a href="{{ R[pageKey][autre] if R[pageKey] else R.accueil[autre] }}" hreflang="{{ autre }}" lang="{{ autre }}" class="m-lang">{{ t.ui.autre_langue[lang] }}</a>
   </nav>
 </header>

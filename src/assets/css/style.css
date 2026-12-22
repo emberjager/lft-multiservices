@@ -305,3 +305,24 @@ html:not(.js) #devis [data-st]{display:none}
 @media (max-width:420px){.cards,.vals{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.hd,.fab,.dv,.ft{display:none}}
+
+/* Étape 2 : rendez-vous en ligne et avis (QR code) */
+.rdv-cal{background:#fff;border:1px solid var(--ligne);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.rdv-cal iframe{display:block;width:100%;height:760px;border:0}
+.rdv-notes{margin-top:22px;padding-left:20px}
+.rdv-notes li{margin:6px 0}
+.rdv-bandeau{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:22px;padding:18px 20px;background:#fff;border:1px solid var(--ligne);border-left:4px solid var(--bleu);border-radius:4px}
+.rdv-bandeau p{margin:0;flex:1 1 320px}
+.qr-avis{display:flex;align-items:center;gap:18px;margin-top:26px}
+.qr-avis .qr{width:132px;flex:none}
+.qr-avis p{margin:0;max-width:280px}
+.qr svg{display:block;width:100%;height:auto}
+@media (max-width:720px){.qr-avis{display:none}.rdv-cal iframe{height:900px}}
+.p-carte_avis .hd,.p-carte_avis .fab,.p-carte_avis .ft,.p-carte_avis .skip{display:none}
+.carte-avis{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px;gap:6px}
+.carte-avis h1{font-size:clamp(30px,8vw,44px);margin:14px 0 0}
+.carte-avis .en{margin:0;color:var(--doux);font-size:15px}
+.carte-avis .qr{width:min(78vw,340px);margin:20px 0 14px;padding:12px;background:#fff;border:1px solid var(--ligne);border-radius:8px}
+.carte-avis p{margin:4px 0;max-width:420px}
+.p-rdv .cta{margin-bottom:20px}
+@media (max-width:720px){.p-rdv .rdv-grand{background:var(--bleu-f);border-color:var(--bleu-f);color:#fff}}

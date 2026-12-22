@@ -24,6 +24,10 @@
                   "en": ["Legal notice", "Legal notice for the LFT Multi-Services website."] },
     "confidentialite": { "fr": ["Confidentialité", "Comment nous utilisons les informations que vous nous envoyez."],
                   "en": ["Privacy", "How we use the information you send us."] },
+    "rdv":      { "fr": ["Prendre rendez-vous", "Choisissez en ligne un créneau pour la visite gratuite de votre chantier par LFT Multi-Services."],
+                  "en": ["Book a visit", "Pick a time online for a free visit of your project by LFT Multi-Services."] },
+    "carte_avis": { "fr": ["Votre avis compte", "Scannez pour laisser un avis à LFT Multi-Services."],
+                  "en": ["Your review matters", "Scan to leave a review for LFT Multi-Services."] },
     "merci":    { "fr": ["Merci, c'est reçu", "Votre demande a bien été envoyée."],
                   "en": ["Thank you, we've got it", "Your request has been sent."] },
     "404":      { "fr": ["Page introuvable", "Cette page n'existe pas."],
@@ -39,6 +43,7 @@
     "conseils": { "fr": "Conseils", "en": "Advice" },
     "faq": { "fr": "Questions fréquentes", "en": "FAQ" },
     "contact": { "fr": "Contact", "en": "Contact" },
+    "rdv": { "fr": "Prendre rendez-vous", "en": "Book a visit" },
     "devis": { "fr": "Devis gratuit", "en": "Free quote" }
   },
   "ui": {

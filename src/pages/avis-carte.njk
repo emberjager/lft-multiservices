@@ -1,0 +1,21 @@
+---js
+{
+  lang: "fr",
+  pageKey: "carte_avis",
+  layout: "base.njk",
+  noindex: true,
+  // Carte à montrer au client en fin de chantier (téléphone de Fab ou impression).
+  // N'existe que lorsqu'un lien d'avis est renseigné dans site.json.
+  permalink: (data) => (data.site.avis.lien_google || data.site.avis.lien ? "/avis/carte/" : false),
+}
+---
+{% set lienAvis = site.avis.lien_google or site.avis.lien %}
+<section class="carte-avis">
+  <img src="/assets/img/logo.jpg" alt="{{ site.nom }}" width="128" height="82">
+  <h1>Merci pour votre confiance&nbsp;!</h1>
+  <p class="en" lang="en">Thank you for your trust!</p>
+  <div class="qr">{{ lienAvis | qr | safe }}</div>
+  <p><b>Scannez avec l'appareil photo de votre téléphone</b> pour laisser un avis{{ " Google" if site.avis.lien_google else " sur " + site.avis.source }}.</p>
+  <p class="en" lang="en">Scan with your phone camera to leave a review.</p>
+  <p class="soft">{{ site.nom }} · {{ site.telephone }}</p>
+</section>

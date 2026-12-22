@@ -6,7 +6,7 @@ layout: base.njk
 ---
 {% from "macros.njk" import horaires %}
 {% set fr = lang == "fr" %}
-{% set intro = "Le plus rapide : le téléphone ou WhatsApp. Pour un devis, le formulaire nous donne tout ce qu'il faut." if fr else "Fastest: phone or WhatsApp. For a quote, the form gives us everything we need." %}
+{% set intro = "Le plus rapide : le téléphone ou WhatsApp. Pour un devis, le formulaire nous donne tout ce qu'il faut." if fr else "Fastest: phone or WhatsApp. For a quote, the form gives us everything we need." %}
 {% include "ph.njk" %}
 
 <section class="blk">
@@ -16,6 +16,10 @@ layout: base.njk
     <a class="card" href="mailto:{{ site.email }}"><b>Email</b><span class="big sm">{{ site.email }}</span><span class="soft">{{ "Réponse" if fr else "Reply" }} {{ site.delai_reponse | tr(lang) }}</span></a>
     <a class="card" href="{{ site.routes.devis[lang] }}"><b>{{ "Devis" if fr else "Quote" }}</b><span class="big">{{ "Formulaire en 3 étapes" if fr else "3-step form" }}</span><span class="soft">{{ "Avec vos photos" if fr else "With your photos" }}</span></a>
   </div>
+  {% if site.rendez_vous %}<div class="in"><div class="rdv-bandeau">
+    <p><b>{{ "Besoin qu'on passe voir le chantier ?" if fr else "Want us to come and see the job?" }}</b> {{ "Choisissez vous-même un créneau de visite, gratuite et sans engagement." if fr else "Pick a time for a free, no-obligation visit." }}</p>
+    <a class="btn" href="{{ site.routes.rdv[lang] }}">{{ t.nav.rdv[lang] }}</a>
+  </div></div>{% endif %}
 </section>
 
 <section class="blk bg-g">
@@ -32,7 +36,7 @@ layout: base.njk
         <a href="{{ site.routes.merci[lang] }}" class="merci" hidden></a>
         <label for="r-nom">{{ "Nom *" if fr else "Name *" }}</label><input id="r-nom" name="Nom" required autocomplete="name">
         <label for="r-tel">{{ "Téléphone *" if fr else "Phone *" }}</label><input id="r-tel" name="Téléphone" type="tel" required autocomplete="tel" inputmode="tel">
-        <label for="r-mom">{{ "Quand vous rappeler ?" if fr else "When should we call?" }}</label>
+        <label for="r-mom">{{ "Quand vous rappeler ?" if fr else "When should we call?" }}</label>
         <select id="r-mom" name="Moment">{% for o in (["Peu importe", "Le matin", "L'après-midi", "En fin de journée", "Samedi matin"] if fr else ["Any time", "Morning", "Afternoon", "End of the day", "Saturday morning"]) %}<option>{{ o }}</option>{% endfor %}</select>
         <label for="r-obj">{{ "À propos de" if fr else "About" }}</label><input id="r-obj" name="Objet" placeholder="{{ 'ex. terrasse, salle de bain…' if fr else 'e.g. terrace, bathroom…' }}">
         <p class="err send-err" hidden></p>

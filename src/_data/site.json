@@ -23,6 +23,7 @@
     "note_num": 4.5,
     "source": "AlloVoisins",
     "lien": "",
+    "lien_google": "",
     "temoignages": []
   },
 
@@ -38,6 +39,8 @@
   },
 
   "formulaire": "https://formsubmit.co/lftmultiservices@gmail.com",
+  "rendez_vous": "",
+
   "formulaire_google": "https://script.google.com/macros/s/AKfycbwqo7CeGz5DsvfMBEIYaxlc0y9fNQ1NAtDdcuryAeia9fv53OkCwRghT8vwsCEWsXMEvQ/exec",
 
   "langs": ["fr", "en"],
@@ -54,6 +57,7 @@
     "conseils":        { "fr": "/conseils/",         "en": "/en/advice/" },
     "mentions":        { "fr": "/mentions-legales/", "en": "/en/legal-notice/" },
     "confidentialite": { "fr": "/confidentialite/",  "en": "/en/privacy/" },
+    "rdv":             { "fr": "/rendez-vous/",      "en": "/en/appointment/" },
     "merci":           { "fr": "/merci/",            "en": "/en/thank-you/" }
   }
 }

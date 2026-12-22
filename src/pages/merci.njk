@@ -10,7 +10,8 @@ noindex: true
 {% include "ph.njk" %}
 <section class="blk">
   <div class="in center">
-    <p>{{ "Une urgence ? Appelez directement le" if fr else "Urgent? Call us on" }} <a href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a>.</p>
-    <p class="cta" style="justify-content:center"><a class="btn" href="{{ site.routes.realisations[lang] }}">{{ t.ui.voir_real[lang] }}</a><a class="btn o" href="{{ site.routes.accueil[lang] }}">{{ t.nav.accueil[lang] }}</a></p>
+    <p>{{ "Une urgence ? Appelez directement le" if fr else "Urgent? Call us on" }} <a href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a>.</p>
+    {% if site.rendez_vous %}<p>{{ "Pour gagner du temps, vous pouvez déjà réserver la visite gratuite du chantier." if fr else "To save time, you can already book the free site visit." }}</p>{% endif %}
+    <p class="cta" style="justify-content:center">{% if site.rendez_vous %}<a class="btn" href="{{ site.routes.rdv[lang] }}">{{ t.nav.rdv[lang] }}</a>{% endif %}<a class="btn{{ ' o' if site.rendez_vous }}" href="{{ site.routes.realisations[lang] }}">{{ t.ui.voir_real[lang] }}</a><a class="btn o" href="{{ site.routes.accueil[lang] }}">{{ t.nav.accueil[lang] }}</a></p>
   </div>
 </section>

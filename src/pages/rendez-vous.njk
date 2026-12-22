@@ -1,0 +1,33 @@
+---js
+{
+  pagination: { data: "site.langs", size: 1, alias: "lang" },
+  pageKey: "rdv",
+  layout: "base.njk",
+  // La page n'existe que lorsque le lien de l'agenda de réservation est renseigné dans site.json
+  permalink: (data) => (data.site.rendez_vous ? data.site.routes.rdv[data.lang] : false),
+}
+---
+{% set fr = lang == "fr" %}
+{% set intro = "Visite gratuite et sans engagement : nous passons voir votre chantier, prenons les mesures et vous remettons le devis." if fr else "Free, no-obligation visit: we come and see the job, take measurements and give you the quote." %}
+{% set lien = site.rendez_vous %}
+{% set integre = "/appointments/" in lien %}
+{% include "ph.njk" %}
+
+<section class="blk">
+  <div class="in">
+    <div class="cta">
+      <a class="btn rdv-grand{{ ' o' if integre }}" href="{{ lien }}" target="_blank" rel="noopener">{{ ("Ouvrir le calendrier en grand" if fr else "Open the calendar full screen") if integre else ("Choisir un créneau" if fr else "Pick a time") }}</a>
+      <a class="btn o" href="tel:{{ site.telephone_lien }}">{{ t.ui.appeler[lang] }} {{ site.telephone }}</a>
+    </div>
+    {% if integre %}
+    <div class="rdv-cal">
+      <iframe src="{{ lien }}{% if not ('gv=true' in lien) %}{{ '&' if '?' in lien else '?' }}gv=true{% endif %}" title="{{ 'Calendrier de réservation' if fr else 'Booking calendar' }}" loading="lazy"></iframe>
+    </div>
+    {% endif %}
+    <ul class="soft rdv-notes">
+      <li>{{ "Indiquez l'adresse du chantier et votre téléphone : nous vous confirmons le rendez-vous." if fr else "Give the address of the job and your phone number: we will confirm the visit." }}</li>
+      <li>{{ "Une urgence (fuite, dégât) ? N'attendez pas un créneau, appelez directement." if fr else "An emergency (leak, damage)? Don't wait for a slot, call us directly." }}</li>
+      <li>{{ "Vous préférez d'abord envoyer des photos ?" if fr else "Prefer to send photos first?" }} <a href="{{ site.routes.devis[lang] }}">{{ t.nav.devis[lang] }}</a></li>
+    </ul>
+  </div>
+</section>
