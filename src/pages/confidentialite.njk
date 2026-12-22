@@ -5,32 +5,135 @@ permalink: "{{ site.routes.confidentialite[lang] }}"
 layout: base.njk
 ---
 {% set fr = lang == "fr" %}
+{% set L = site.legal %}
 {% include "ph.njk" %}
 
 <section class="blk">
   <div class="in prose">
     {% if fr %}
-    <h2>Ce que nous recueillons</h2>
-    <p>Uniquement ce que vous nous envoyez par les formulaires : votre nom, votre téléphone, et si vous le souhaitez votre email, votre commune, la description de vos travaux et vos photos.</p>
-    <h2>Pourquoi</h2>
-    <p>Pour répondre à votre demande, vous rappeler et établir un devis. Rien d'autre : pas de publicité, pas de revente.</p>
-    <h2>Comment</h2>
-    <p>Les formulaires sont transmis par email au gérant, {% if site.formulaire_google %}par sa messagerie Google (Gmail) ; les photos jointes restent dans cette messagerie.{% else %}via le service FormSubmit.{% endif %} Les demandes sont conservées le temps nécessaire au suivi de votre projet, et au plus 3 ans après notre dernier échange si aucun travail n'a été réalisé.</p>
-    <h2>Cookies et statistiques</h2>
-    <p>Ce site ne dépose aucun cookie publicitaire et n'utilise aucun outil de mesure d'audience. La carte de la page « Zone d'intervention » est fournie par OpenStreetMap.</p>
-    <h2>Vos droits</h2>
-    <p>Vous pouvez demander à consulter, corriger ou supprimer vos informations en écrivant à <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+    <p><b>En bref :</b> nous recueillons seulement ce qu'il faut pour répondre à votre demande et réaliser vos travaux. Nous ne vendons rien, ne faisons pas de publicité ciblée, et ce site ne dépose aucun cookie.</p>
+
+    <h2>1. Responsable du traitement</h2>
+    <p>{{ L.gerant }}, entrepreneur individuel, {{ site.nom }}<br>
+    {{ L.adresse }}<br>
+    SIRET {{ L.siret }}<br>
+    Contact : <a href="mailto:{{ site.email }}">{{ site.email }}</a> · <span style="white-space:nowrap">{{ site.telephone }}</span></p>
+
+    <h2>2. Les données que nous recueillons</h2>
+    <ul>
+      <li><b>Formulaire de devis :</b> nom, téléphone, email (facultatif), commune, type de travaux, description, surface, budget, délai, créneaux de rappel et photos si vous en ajoutez.</li>
+      <li><b>Formulaire « Être rappelé » :</b> nom, téléphone, moment préféré et sujet de votre demande.</li>
+      <li><b>Échanges directs</b> (téléphone, WhatsApp, email) : ce que vous choisissez de nous dire ou de nous envoyer.</li>
+      <li><b>Si vous devenez client :</b> adresse du chantier et informations nécessaires au devis et à la facture.</li>
+      <li><b>Données techniques :</b> l'hébergeur du site enregistre l'adresse IP des visiteurs dans ses journaux de sécurité. Nous n'y avons pas accès.</li>
+    </ul>
+    <p>Merci de ne pas nous transmettre d'informations sensibles (santé, opinions, etc.) : elles ne sont pas nécessaires.</p>
+
+    <h2>3. Pourquoi et sur quelle base légale</h2>
+    <ul>
+      <li><b>Répondre à votre demande, vous rappeler, établir un devis</b> : mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD).</li>
+      <li><b>Réaliser les travaux, facturer, assurer le suivi et les garanties</b> : exécution du contrat et obligations légales comptables (art. 6.1.b et 6.1.c).</li>
+      <li><b>Vous demander votre avis une fois les travaux terminés</b> (un seul email) : notre intérêt légitime à faire connaître notre travail (art. 6.1.f). Vous pouvez refuser à tout moment, sur simple réponse.</li>
+      <li><b>Sécurité du site</b> : intérêt légitime (art. 6.1.f).</li>
+    </ul>
+    <p>Aucune décision automatisée n'est prise à votre sujet. Aucune donnée n'est vendue, louée ni utilisée pour de la publicité.</p>
+
+    <h2>4. Qui y a accès</h2>
+    <p>Seul le gérant, {{ L.gerant }}, consulte vos informations. Pour fonctionner, nous utilisons quelques prestataires, qui traitent les données pour notre compte :</p>
+    <ul>
+      <li><b>Google</b> (Gmail, Google Sheets, Google Apps Script) : réception des formulaires, emails, tableau de suivi des demandes, agenda.</li>
+      <li><b>Tolteck</b> : logiciel de devis et de factures.</li>
+      <li><b>GitHub</b> (GitHub Pages) : hébergement du site.</li>
+      <li><b>OpenStreetMap</b> : la carte de la page « Zone d'intervention ». En l'affichant, votre navigateur contacte les serveurs d'OpenStreetMap, qui reçoivent votre adresse IP.</li>
+      <li><b>WhatsApp</b> (Meta) : seulement si vous choisissez de nous contacter par ce moyen.</li>
+    </ul>
+    <p>Vos informations peuvent aussi être communiquées à un assureur, un expert ou une autorité si la loi l'exige ou en cas de sinistre sur le chantier.</p>
+
+    <h2>5. Transferts hors de l'Union européenne</h2>
+    <p>Google, GitHub et Meta peuvent traiter certaines données aux États-Unis. Ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) et par les clauses contractuelles types de la Commission européenne.</p>
+
+    <h2>6. Combien de temps</h2>
+    <ul>
+      <li><b>Demande sans suite :</b> 3 ans après notre dernier échange, puis suppression (photos comprises).</li>
+      <li><b>Client :</b> pendant les travaux, puis pendant la durée des garanties légales (jusqu'à 10 ans après la fin du chantier) pour les documents liés aux travaux.</li>
+      <li><b>Factures et pièces comptables :</b> 10 ans, comme l'exige la loi (art. L123-22 du Code de commerce).</li>
+    </ul>
+
+    <h2>7. Cookies et statistiques</h2>
+    <p>Ce site ne dépose <b>aucun cookie</b> et n'utilise <b>aucun outil de mesure d'audience</b> ni de publicité : aucun bandeau de consentement n'est donc nécessaire. Lorsque vous envoyez un formulaire, il transite par un service Google, qui reçoit alors votre adresse IP.</p>
+
+    <h2>8. Sécurité</h2>
+    <p>Le site est chiffré (HTTPS). Vos demandes sont stockées sur le compte professionnel du gérant, protégé par mot de passe, et elles ne sont partagées avec personne d'autre.</p>
+
+    <h2>9. Vos droits</h2>
+    <p>Vous pouvez à tout moment demander à <b>consulter</b>, <b>corriger</b> ou <b>supprimer</b> vos informations. Vous pouvez aussi demander d'en <b>limiter</b> l'usage, vous <b>opposer</b> à leur utilisation, ou les <b>récupérer</b> dans un format courant.</p>
+    <p>Écrivez simplement à <a href="mailto:{{ site.email }}">{{ site.email }}</a> ou à l'adresse postale ci-dessus. Nous répondons sous un mois au plus. Une pièce d'identité ne vous sera demandée qu'en cas de doute raisonnable sur votre identité.</p>
+    <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la <b>CNIL</b> : <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">cnil.fr/fr/plaintes</a>, ou par courrier à CNIL, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</p>
+
+    <h2>10. Mise à jour</h2>
+    <p>Dernière mise à jour : 22 décembre 2026.</p>
     {% else %}
-    <h2>What we collect</h2>
-    <p>Only what you send us through the forms: your name, your phone number and, if you wish, your email, town, project description and photos.</p>
-    <h2>Why</h2>
-    <p>To answer your request, call you back and prepare a quote. Nothing else: no advertising, no resale.</p>
-    <h2>How</h2>
-    <p>Forms are sent by email to the owner, {% if site.formulaire_google %}through the owner's Google mailbox (Gmail); attached photos stay in that mailbox.{% else %}through the FormSubmit service.{% endif %} Requests are kept as long as needed to follow up your project, and at most 3 years after our last contact if no work was done.</p>
-    <h2>Cookies and analytics</h2>
-    <p>This site sets no advertising cookies and uses no analytics. The map on the "Service area" page is provided by OpenStreetMap.</p>
-    <h2>Your rights</h2>
-    <p>You can ask to see, correct or delete your information by writing to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. You may also contact the French data authority, CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+    <p><b>In short:</b> we only collect what we need to answer your request and carry out your project. We sell nothing, run no targeted advertising, and this site sets no cookies.</p>
+
+    <h2>1. Data controller</h2>
+    <p>{{ L.gerant }}, sole trader, {{ site.nom }}<br>
+    {{ L.adresse }}, France<br>
+    SIRET {{ L.siret }}<br>
+    Contact: <a href="mailto:{{ site.email }}">{{ site.email }}</a> · <span style="white-space:nowrap">{{ site.telephone }}</span></p>
+
+    <h2>2. What we collect</h2>
+    <ul>
+      <li><b>Quote form:</b> name, phone, email (optional), town, type of work, description, surface, budget, timing, call-back times and photos if you add any.</li>
+      <li><b>"Call me back" form:</b> name, phone, preferred time and topic.</li>
+      <li><b>Direct contact</b> (phone, WhatsApp, email): whatever you choose to tell or send us.</li>
+      <li><b>If you become a customer:</b> site address and the details needed for the quote and invoice.</li>
+      <li><b>Technical data:</b> our host logs visitors' IP addresses for security. We have no access to these logs.</li>
+    </ul>
+    <p>Please do not send us sensitive information (health, opinions, etc.): it is not needed.</p>
+
+    <h2>3. Purposes and legal basis</h2>
+    <ul>
+      <li><b>Answering your request, calling you back, preparing a quote</b>: steps taken at your request before a contract (GDPR art. 6.1.b).</li>
+      <li><b>Carrying out the work, invoicing, follow-up and warranties</b>: performance of the contract and legal accounting obligations (art. 6.1.b and 6.1.c).</li>
+      <li><b>Asking for your review once the work is finished</b> (a single email): our legitimate interest in showing our work (art. 6.1.f). You can say no at any time by simply replying.</li>
+      <li><b>Website security</b>: legitimate interest (art. 6.1.f).</li>
+    </ul>
+    <p>No automated decisions are made about you. No data is sold, rented or used for advertising.</p>
+
+    <h2>4. Who has access</h2>
+    <p>Only the owner, {{ L.gerant }}, reads your information. We rely on a few service providers, who process data on our behalf:</p>
+    <ul>
+      <li><b>Google</b> (Gmail, Google Sheets, Google Apps Script): receiving forms, email, request tracking sheet, calendar.</li>
+      <li><b>Tolteck</b>: quoting and invoicing software.</li>
+      <li><b>GitHub</b> (GitHub Pages): website hosting.</li>
+      <li><b>OpenStreetMap</b>: the map on the "Service area" page. When it loads, your browser contacts OpenStreetMap's servers, which receive your IP address.</li>
+      <li><b>WhatsApp</b> (Meta): only if you choose to contact us that way.</li>
+    </ul>
+    <p>Your information may also be shared with an insurer, an expert or an authority where the law requires it or in case of a claim on the job.</p>
+
+    <h2>5. Transfers outside the EU</h2>
+    <p>Google, GitHub and Meta may process some data in the United States. These transfers are covered by the EU–US Data Privacy Framework and the European Commission's standard contractual clauses.</p>
+
+    <h2>6. How long</h2>
+    <ul>
+      <li><b>Request with no follow-up:</b> 3 years after our last contact, then deleted (photos included).</li>
+      <li><b>Customers:</b> during the work, then for the legal warranty periods (up to 10 years after completion) for documents related to the work.</li>
+      <li><b>Invoices and accounting records:</b> 10 years, as required by French law (Commercial Code art. L123-22).</li>
+    </ul>
+
+    <h2>7. Cookies and analytics</h2>
+    <p>This site sets <b>no cookies</b> and uses <b>no analytics</b> or advertising tools, so no consent banner is needed. When you send a form, it goes through a Google service, which then receives your IP address.</p>
+
+    <h2>8. Security</h2>
+    <p>The site is encrypted (HTTPS). Your requests are stored in the owner's password-protected business account and are not shared with anyone else.</p>
+
+    <h2>9. Your rights</h2>
+    <p>You may at any time ask to <b>see</b>, <b>correct</b> or <b>delete</b> your information, <b>restrict</b> or <b>object to</b> its use, or <b>receive it</b> in a common format.</p>
+    <p>Just write to <a href="mailto:{{ site.email }}">{{ site.email }}</a> or to the postal address above. We reply within one month at most. We will only ask for ID if there is reasonable doubt about who you are.</p>
+    <p>If you believe your rights are not respected, you can complain to the French data authority, <b>CNIL</b>: <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">cnil.fr/fr/plaintes</a>.</p>
+
+    <h2>10. Updates</h2>
+    <p>Last updated: 22 December 2026.</p>
     {% endif %}
   </div>
 </section>

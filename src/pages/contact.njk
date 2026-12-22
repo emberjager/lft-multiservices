@@ -41,6 +41,7 @@ layout: base.njk
         <label for="r-obj">{{ "À propos de" if fr else "About" }}</label><input id="r-obj" name="Objet" placeholder="{{ 'ex. terrasse, salle de bain…' if fr else 'e.g. terrace, bathroom…' }}">
         <p class="err send-err" hidden></p>
         <div class="nav"><button class="btn" type="submit">{{ "Être rappelé" if fr else "Call me back" }}</button></div>
+        <p class="soft small">{{ "Votre numéro sert uniquement à vous rappeler." if fr else "Your number is only used to call you back." }} <a href="{{ site.routes.confidentialite[lang] }}">{{ t.pages.confidentialite[lang][0] }}</a></p>
       </form>
     </div>
     <div>
