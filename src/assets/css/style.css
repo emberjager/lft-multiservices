@@ -87,6 +87,7 @@ html:not(.js) .burg{display:none}
 .hero{position:relative;height:clamp(560px,82vh,780px);color:#fff;background:#222}
 .hero .ba{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 .hero .ba .tg{bottom:auto;top:14px}
+.hero .ba .ln::after{top:26%}
 .hero .txt{position:absolute;left:0;right:0;bottom:0;max-width:none;padding-top:120px;padding-bottom:clamp(40px,7vw,80px);background:linear-gradient(0deg,#000d 15%,#0000);pointer-events:none}
 .hero .txt>*{pointer-events:auto}
 .hero h1{font-size:clamp(42px,7.4vw,84px);line-height:.96;text-transform:uppercase}
