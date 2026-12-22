@@ -132,6 +132,18 @@ Tant que la ligne est vide, rien de tout cela n'apparaît.
 
 Sans lien Google, la page et la carte utilisent le lien AlloVoisins (`"lien"`), s'il est rempli.
 
+## Espace Fab (les demandes sur le téléphone, réservé au compte de Fab)
+
+Une page privée pour suivre les demandes : filtres par statut, recherche, statut et notes modifiables, boutons Appeler / WhatsApp / Email / Plan. Elle lit et écrit dans le tableau « Demandes du site LFT ». Seul le compte Google de Fab peut l'ouvrir.
+
+1. Connecté avec le compte de Fab, aller sur https://script.google.com → **Nouveau projet**, le nommer « Espace Fab ».
+2. Tout effacer dans `Code.gs` et coller le contenu de `outils/espace-fab/Code.gs`.
+3. Ouvrir le tableau « Demandes du site LFT », copier son adresse et la coller entre les guillemets de `const TABLEAU = "";`. Enregistrer.
+4. **Déployer → Nouveau déploiement** → type **Application Web** → Exécuter en tant que : **Moi** → Qui a accès : **Moi uniquement** (important : c'est ce qui garde les données privées) → Déployer, puis autoriser.
+5. Ouvrir l'adresse donnée sur le téléphone de Fab et l'ajouter à l'écran d'accueil (Chrome : ⋮ → Ajouter à l'écran d'accueil ; iPhone : Partager → Sur l'écran d'accueil).
+
+Après une modification du script : Déployer → Gérer les déploiements → ✏️ → Version : **Nouvelle version** → Déployer. L'adresse ne change pas.
+
 ## Mettre en ligne sur GitHub (une seule fois)
 
 1. Créez un dépôt sur github.com, par exemple `lft-multiservices`, puis envoyez-y ce dossier `site/`.
