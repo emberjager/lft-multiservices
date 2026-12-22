@@ -12,13 +12,14 @@
 // Adresse du tableau « Demandes du site LFT » (ouvrez-le et copiez l'adresse du navigateur).
 const TABLEAU = "https://docs.google.com/spreadsheets/d/1dUSnlQL_Ij3s__qf8a7_ZmfHewidB-g0Mlvh4Dqmrws/edit";
 
+const TOLTECK = "https://tolteck.app/";
 const SITE = "https://emberjager.github.io/lft-multiservices/";
 // « Mes outils », en bas de l'espace : [titre, description, adresse]. Laissez l'adresse vide pour masquer la tuile.
 const LIENS = [
   ["Tableau des demandes", "Toutes les demandes, dans Google Sheets", TABLEAU],
   ["Agenda", "Rendez-vous et visites de chantier", "https://calendar.google.com/"],
   ["Emails", "Les demandes du site arrivent ici", "https://mail.google.com/"],
-  ["Tolteck", "Devis et factures", "https://www.tolteck.com/"],
+  ["Tolteck", "Devis et factures", TOLTECK],
   ["Fiche Google", "Avis, horaires, photos sur Google Maps", "https://business.google.com/"],
   ["Carte avis (QR code)", "À montrer au client en fin de chantier", ""], // quand le lien d'avis sera prêt : SITE + "avis/carte/"
   ["Modifier le site", "Textes, réalisations, avis (GitHub)", "https://github.com/emberjager/lft-multiservices/tree/main/src"],
@@ -30,7 +31,7 @@ const CHAMPS = ["Reçue le", "Statut", "Type", "Nom", "Téléphone", "Email", "C
   "Autres infos", "Photos", "Langue", "Notes", "Avis demandé le"];
 
 function doGet() {
-  const reglages = { statuts: STATUTS, liens: LIENS.filter((l) => /^https?:\/\//.test(l[2])), pret: !!TABLEAU };
+  const reglages = { statuts: STATUTS, tolteck: TOLTECK, liens: LIENS.filter((l) => /^https?:\/\//.test(l[2])), pret: !!TABLEAU };
   return HtmlService.createHtmlOutput(PAGE.replace("/*REGLAGES*/null", JSON.stringify(reglages).replace(/</g, "\\u003c")))
     .setTitle("Mon espace pro · LFT Multi-Services")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
@@ -119,6 +120,11 @@ main{padding:0 16px 24px;max-width:860px;margin:0 auto}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .actions a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:6px;background:#1474c4;color:#fff;min-width:96px}
 .actions a.wa{background:#1d7f43}.actions a.ml,.actions a.pl{background:#fff;color:#1f2326;border:1px solid #c9ccce}
+.tol{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.tol button{font:inherit;font-size:15px;font-weight:600;padding:9px 12px;border-radius:6px;border:1px solid #c9ccce;background:#fff;cursor:pointer;color:#1f2326}
+.tol a{font-size:14px;color:#1474c4}
+.tol .ok{min-height:0}
+.copie{width:100%;min-height:120px;font-size:14px;margin-top:6px}
 label.st{display:block;font-size:13px;color:#5c636a;margin-top:6px}
 select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid #c9ccce;border-radius:6px;background:#fff}
 textarea{min-height:60px;resize:vertical}
@@ -169,6 +175,8 @@ function carte(d){var c=el("article",{class:"carte"});c.style.borderLeftColor=CO
   if(d.Email)a.appendChild(el("a",{class:"ml",href:"mailto:"+d.Email},"Email"));
   if(d.Commune)a.appendChild(el("a",{class:"pl",href:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.Commune+", Var"),target:"_blank",rel:"noopener"},"Plan"));
   c.appendChild(a);
+  var tb=el("div",{class:"tol"}),bt=el("button",{type:"button"},"Copier pour Tolteck"),msg=el("span",{class:"ok"});
+  bt.onclick=function(){copier(pourTolteck(d),msg,tb)};tb.appendChild(bt);tb.appendChild(msg);c.appendChild(tb);
   var ok=el("div",{class:"ok"});
   var lb=el("label",{class:"st"},"Statut");var s=el("select");R.statuts.forEach(function(x){var o=el("option",{},x);if(x===d.Statut)o.selected=true;s.appendChild(o)});
   if(R.statuts.indexOf(d.Statut)<0){var o=el("option",{},d.Statut||"—");o.selected=true;s.insertBefore(o,s.firstChild)}
@@ -178,6 +186,12 @@ function carte(d){var c=el("article",{class:"carte"});c.style.borderLeftColor=CO
   t.onchange=function(){enregistrer(d,"Notes",t.value,ok,function(){d.Notes=t.value})};ln.appendChild(t);c.appendChild(ln);
   if(d["Avis demandé le"])c.appendChild(el("div",{class:"meta"},"Avis demandé le "+date(d["Avis demandé le"])));
   c.appendChild(ok);return c}
+function pourTolteck(d){return [["Nom",d.Nom],["Téléphone",d["Téléphone"]],["Email",d.Email],["Commune",d.Commune],["Travaux",d.Travaux],["Description",d.Description],["Autres infos",d["Autres infos"]],["Demande du site",date(d["Reçue le"])]]
+  .filter(function(x){return x[1]}).map(function(x){return x[0]+" : "+x[1]}).join("\\n")}
+function copier(txt,msg,box){function fait(){msg.className="ok";msg.textContent="Copié ✓ ";if(R.tolteck){var l=el("a",{href:R.tolteck,target:"_blank",rel:"noopener"},"Ouvrir Tolteck et coller");msg.appendChild(l)}}
+  function secours(){var t=document.createElement("textarea");t.value=txt;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(t);
+    if(ok)return fait();var v=box.querySelector(".copie");if(!v){v=el("textarea",{class:"copie",readonly:""});box.appendChild(v)}v.value=txt;v.focus();v.select();msg.className="ok";msg.textContent="Sélectionné : appuyez longuement puis « Copier »."}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(fait,secours);else secours()}
 function enregistrer(d,champ,val,ok,fait){ok.className="ok";ok.textContent="Enregistrement…";
   google.script.run.withSuccessHandler(function(r){if(r){fait();ok.textContent="Enregistré ✓";setTimeout(function(){ok.textContent=""},2500)}else{ok.className="ok ko";ok.textContent="Demande introuvable : actualisez la page."}})
   .withFailureHandler(function(e){ok.className="ok ko";ok.textContent="Pas enregistré : "+(e&&e.message||e)}).modifier(d.id,champ,val)}
