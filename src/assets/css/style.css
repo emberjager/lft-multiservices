@@ -68,6 +68,7 @@ a{color:var(--bleu-t)}
 .menu.on{display:block}
 .menu a{display:block;padding:11px 0;border-bottom:1px solid #ffffff22;color:#fff;text-decoration:none;font:600 21px "Barlow Condensed",sans-serif;text-transform:uppercase}
 .menu a[aria-current]{color:var(--bleu-c)}
+.menu .m-pro{font:500 16px Barlow,sans-serif;text-transform:none;opacity:.85}
 .menu .m-lang{font:500 16px Barlow,sans-serif;text-transform:none;border:0;opacity:.85}
 html:not(.js) .menu{display:none}
 html:not(.js) .burg{display:none}
