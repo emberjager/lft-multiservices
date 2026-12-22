@@ -13,7 +13,7 @@ layout: base.njk
     <h2>{{ "Éditeur du site" if fr else "Publisher" }}</h2>
     <p>{{ site.nom }}<br>
     {{ L.gerant }}, {{ L.statut | tr(lang) }}<br>
-    {{ L.adresse }}, {{ site.code_postal }} {{ site.ville }}<br>
+    {{ L.adresse }}<br>
     SIRET {{ L.siret }}<br>
     {{ L.chambre | tr(lang) }}<br>
     {{ L.tva | tr(lang) }}<br>

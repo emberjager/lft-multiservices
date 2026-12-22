@@ -31,9 +31,9 @@
     "siret": "752 646 067 00021",
     "statut": { "fr": "Micro-entreprise (entreprise individuelle)", "en": "Sole trader (micro-entreprise)" },
     "tva": { "fr": "TVA non applicable, art. 293 B du CGI", "en": "VAT not applicable, art. 293 B of the French tax code" },
-    "chambre": { "fr": "Inscrit à la Chambre de métiers et de l'artisanat", "en": "Registered with the Chamber of Trades and Crafts" },
-    "gerant": "[Prénom NOM du gérant — à compléter]",
-    "adresse": "[Adresse postale — à compléter]",
+    "chambre": { "fr": "Immatriculé au Registre national des entreprises (RNE)", "en": "Registered in the French National Business Register (RNE)" },
+    "gerant": "Fabrice Falcone",
+    "adresse": "9 avenue du 8 Mai, 83570 Carcès",
     "mediateur": "[Nom et site du médiateur de la consommation — à compléter]",
     "assurance_decennale": ""
   },
