@@ -8,7 +8,7 @@ Tout le contenu courant se trouve dans le dossier `src/_data/`. On peut modifier
 
 | Je veux changer… | Fichier |
 |---|---|
-| Téléphone, email, horaires, délai de réponse, communes, note AlloVoisins, lien de rendez-vous, liens d'avis | `src/_data/site.json` |
+| Téléphone, email, horaires, délai de réponse, communes, note des avis (vide = pas de note affichée), lien de rendez-vous, liens d'avis | `src/_data/site.json` |
 | Les services et leurs descriptions | `src/_data/services.json` |
 | Les photos de chantiers | `src/_data/realisations.json` + la photo dans `src/assets/img/` |
 | Les questions fréquentes | `src/_data/faq.json` |
@@ -40,14 +40,13 @@ Dans `src/_data/site.json`, partie `avis`, ajoutez une ligne dans `temoignages` 
   { "nom": "Marie D.", "commune": "Carcès", "texte": { "fr": "Travail propre et rapide.", "en": "Clean and quick work." } }
 ]
 ```
-Indiquez aussi le lien du profil AlloVoisins dans `"lien"`.
+La note (`"note"`, `"note_num"`) ne s'affiche que si elle est remplie : n'indiquez qu'une note vérifiable (fiche Google), avec son lien.
 
 ## À compléter avant d'annoncer le site
 
 - [ ] `site.json` → `legal.gerant` : prénom et nom du gérant (obligatoire dans les mentions légales).
 - [ ] `site.json` → `legal.adresse` : adresse postale de l'entreprise.
 - [ ] `site.json` → `legal.mediateur` : médiateur de la consommation. Il est obligatoire pour un artisan qui travaille pour des particuliers, et la Chambre de métiers peut vous en indiquer un.
-- [ ] `site.json` → `avis.lien` : lien vers le profil AlloVoisins.
 - [ ] Photo du gérant : déposer `src/assets/img/gerant.jpg`, puis dans `src/pages/apropos.njk` remplacer `logo.jpg` par `gerant.jpg`.
 - [ ] Assurance décennale, une fois signée : `legal.assurance_decennale`, par exemple `"Compagnie X, contrat n° …, valable en France"`.
 - [x] Formulaires : script Google installé (22/12/2026).

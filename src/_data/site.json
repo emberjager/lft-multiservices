@@ -19,9 +19,9 @@
   "delai_reponse": { "fr": "sous 48 h", "en": "within 48 hours" },
 
   "avis": {
-    "note": "4,5",
-    "note_num": 4.5,
-    "source": "AlloVoisins",
+    "note": "",
+    "note_num": 0,
+    "source": "Google",
     "lien": "",
     "lien_google": "",
     "temoignages": []

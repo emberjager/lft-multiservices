@@ -28,7 +28,8 @@ layout: base.njk
 
 <div class="trust">
   <div><b>{{ "Devis gratuit" if lang == "fr" else "Free quote" }}</b><span>{{ "Réponse" if lang == "fr" else "Reply" }} {{ site.delai_reponse | tr(lang) }}</span></div>
-  <div><b>{{ site.avis.note }} / 5</b><span>{{ "Note sur" if lang == "fr" else "Rating on" }} {{ site.avis.source }}</span></div>
+  {% if site.avis.note %}<div><b>{{ site.avis.note }} / 5</b><span>{{ "Note sur" if lang == "fr" else "Rating on" }} {{ site.avis.source }}</span></div>
+  {% else %}<div><b>{{ "Visite gratuite" if lang == "fr" else "Free visit" }}</b><span>{{ "On vient voir le chantier" if lang == "fr" else "We come and see the job" }}</span></div>{% endif %}
   <div><b>{{ nb }} {{ "savoir-faire" if lang == "fr" else "trades" }}</b><span>{{ "Du sol au toit" if lang == "fr" else "From floor to roof" }}</span></div>
   <div><b>{{ "Urgences" if lang == "fr" else "Emergencies" }}</b><span>{{ "Lun-sam, par téléphone" if lang == "fr" else "Mon-Sat, by phone" }}</span></div>
 </div>
